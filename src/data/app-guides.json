@@ -619,8 +619,8 @@
           "en": "Don't pick by prestige or cut-off alone; check you actually like what the programme teaches."
         },
         {
-          "zh": "考慮內地或台灣升學的同學，應在考試前查核各地、各年度的報名期並準備文件。內地DSE計劃2026/27學年的網上報名期為2025年12月1日至31日；2027/28學年安排尚未公布，須以新公布為準。台灣途徑的日期另按當年度官方安排，勿套用內地時間表。",
-          "en": "If Mainland or Taiwan study is an option, check each route's annual application window and prepare documents before your exams. Mainland DSE scheme online registration for 2026/27 ran from 1 to 31 December 2025. The 2027/28 arrangements are not yet published; follow the new announcement. Taiwan routes have their own annual official dates; do not apply the Mainland timetable to them."
+          "zh": "考慮內地或台灣升學的同學，應在考試前查核各地、各年度的報名期並準備文件。內地DSE計劃2027/28學年網上報名期為2026年12月1日至31日，經廣東省教育考試院網頁（eea.gd.gov.cn）報名。台灣途徑的日期另按當年度官方安排，勿套用內地時間表。",
+          "en": "If Mainland or Taiwan study is an option, check each route's annual application window and prepare documents before your exams. Mainland DSE scheme online registration for 2027/28 runs from 1 to 31 December 2026 on the Guangdong Education Examinations Authority site (eea.gd.gov.cn). Taiwan routes have their own annual official dates; do not apply the Mainland timetable to them."
         }
       ],
       "prepare": [
@@ -735,14 +735,14 @@
           "en": "Mainland universities' DSE-based admission scheme"
         },
         "when": {
-          "zh": "2027/28 未公布；2026/27 於 2025年12月1–31日網上報名",
-          "en": "2027/28 not yet published; 2026/27 registration was 1–31 Dec 2025"
+          "zh": "2026年12月1–31日網上報名（eea.gd.gov.cn）；通過審核者於2027年1月31日前繳費HK$460",
+          "en": "Online registration 1–31 Dec 2026 (eea.gd.gov.cn); applicants who pass screening pay HK$460 by 31 Jan 2027"
         },
         "note": {
-          "zh": "須於該年度指定報名期申請。2026/27一般最低332A；校長推薦、藝體類及指定殘障考生有不同最低標準，院校可另加要求。詳見Plan B內地路線及該年度官方辦法。",
-          "en": "Apply within the specified annual window. For 2026/27 the general minimum is 332A, with different minima for principal nominees, arts/sports and specified disabilities; institutions may add requirements. See the Mainland Plan B route and annual official rules."
+          "zh": "2027/28共169所院校。一般最低332A；校長推薦為公民科達標、中英數合計8分或以上且每科最少2分（每校8個名額）；藝體類221A。院校可另加選修要求。",
+          "en": "169 institutions for 2027/28. General minimum 332A; principal nominees need Citizenship and Social Development attained plus at least 8 points across Chinese, English and Maths with no subject below Level 2 (8 places per school); arts/sports 221A. Institutions may add elective requirements."
         },
-        "published": false,
+        "published": true,
         "url": "https://www.edb.gov.hk/en/edu-system/postsecondary/policy-doc/pilot-scheme.html"
       },
       {
@@ -1395,8 +1395,8 @@
           "en": "Mainland universities (DSE-based scheme)"
         },
         "tagline": {
-          "zh": "2026/27：165所院校，要求與學費各有不同",
-          "en": "2026/27: 165 institutions with different requirements and fees"
+          "zh": "2027/28：169所院校，要求與學費各有不同",
+          "en": "2027/28: 169 institutions with different requirements and fees"
         },
         "fields": [
           {
@@ -1405,8 +1405,8 @@
               "en": "Entry"
             },
             "value": {
-              "zh": "2026/27一般最低為332A。校長推薦須公民達標、中英數合共至少8分且各科至少2級（每校8名）；藝體類最低221A。視障、聽障及輕度自閉症考生須公民達標、中英數合共至少4分；肢體殘障考生須公民達標、三科合共至少7分。院校及專業可另設更高成績、指定科目、面試等要求；達最低標準不保證取錄。2027/28辦法未公布。",
-              "en": "For 2026/27, the general minimum is 332A. Principal nominees need CSD Attained and a Chinese/English/Maths total of at least 8, each at least Level 2 (8 nominees per school); arts/sports minimum 221A. Applicants with visual or hearing impairment or mild autism need CSD Attained and a three-core total of at least 4; those with limb disabilities need CSD Attained and a total of at least 7. Institutions/programmes may set higher grades, subject requirements and interviews. Meeting a minimum does not guarantee admission. The 2027/28 rules are not yet published."
+              "zh": "2027/28一般最低為332A。校長推薦須公民達標、中英數合共至少8分且各科至少2級（每校8名）；藝體類最低221A。2026/27另設殘障考生標準：視障、聽障及輕度自閉症考生須公民達標、中英數合共至少4分；肢體殘障考生須公民達標、三科合共至少7分（2027年辦法未列明，須向聯招辦核實）。院校及專業可另設更高成績、指定科目、面試等要求；達最低標準不保證取錄。",
+              "en": "For 2027/28, the general minimum is 332A. Principal nominees need CSD Attained and a Chinese/English/Maths total of at least 8, each at least Level 2 (8 nominees per school); arts/sports minimum 221A. For 2026/27, applicants with visual or hearing impairment or mild autism needed CSD Attained and a three-core total of at least 4; those with limb disabilities needed CSD Attained and a total of at least 7 (not stated in the 2027 rules; check with the admissions office). Institutions/programmes may set higher grades, subject requirements and interviews. Meeting a minimum does not guarantee admission."
             }
           },
           {
@@ -1415,8 +1415,8 @@
               "en": "How to apply"
             },
             "value": {
-              "zh": "考試前報名：2026/27 為 2025 年 12 月 1–31 日；2027/28 未公布。",
-              "en": "Register before the exam: 1–31 Dec 2025 for 2026/27; 2027/28 not yet published."
+              "zh": "考試前報名：2027/28 為 2026 年 12 月 1–31 日，經 eea.gd.gov.cn 網上報名；通過資格審核者於 2027 年 1 月 31 日前繳交 HK$460。",
+              "en": "Register before the exam: 1–31 Dec 2026 for 2027/28 at eea.gd.gov.cn; applicants who pass screening pay HK$460 by 31 Jan 2027."
             }
           },
           {

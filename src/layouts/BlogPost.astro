@@ -9,7 +9,7 @@ const datePublished = frontmatter.pubDate;
 const dateModified = frontmatter.updatedDate || frontmatter.pubDate;
 const verifiedDate = frontmatter.verifiedDate || dateModified;
 const displayDate = dateModified
-    ? new Date(dateModified).toLocaleDateString("zh-HK", { year: "numeric", month: "long", day: "numeric" })
+    ? new Date(dateModified).toLocaleDateString("zh-HK", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Hong_Kong" })
     : null;
 ---
 
@@ -110,7 +110,7 @@ const displayDate = dateModified
                     <span>撰寫及資料覆核：DSE Jupas 神器編輯組</span>
                     <span aria-hidden="true">·</span>
                     <a href="/editorial-policy/" class="text-sky-700 hover:underline">資料來源與編輯守則</a>
-                    {verifiedDate && <span>· 最後核實 {new Date(verifiedDate).toLocaleDateString('zh-HK')}</span>}
+                    {verifiedDate && <span>· 最後核實 {new Date(verifiedDate).toLocaleDateString('zh-HK', { timeZone: 'Asia/Hong_Kong' })}</span>}
                 </div>
                 <p class="text-xs text-slate-400 max-w-2xl mx-auto mt-4 leading-relaxed">
                     本文為非官方升學參考內容，JUPAS 及各院校正式安排、日期、收生要求及計分方法，請以官方最新公布為準。
