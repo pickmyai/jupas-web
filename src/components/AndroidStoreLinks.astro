@@ -1,0 +1,35 @@
+---
+// 2026-11-29：頁首「下載 App」等只連 App Store 的單一下載掣，Android 訪客按了會去
+// App Store。只在 Android 上把「旁邊沒有 Google Play 連結」的 App Store 連結換成對應
+// 的 Google Play 連結；App Store／Google Play 並排的徽章不變。點擊統計按點擊時的
+// 連結判斷平台，所以換連結後會記為 Android。
+const map = {"6780134101": "https://play.google.com/store/apps/details?id=app.jupas.dse"};
+---
+<script is:inline define:vars={{ map }}>
+(function () {
+  try { if (!/Android/i.test(navigator.userAgent)) return; } catch (e) { return; }
+  function playFor(href) { var m = /id(\d+)/.exec(href || ''); return m ? map[m[1]] : null; }
+  function paired(a) {
+    var p = a.parentElement;
+    for (var i = 0; i < 2 && p; i++) {
+      if (p.querySelector('a[href*="play.google.com"]')) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
+  function fix(a) {
+    if (!a || a.getAttribute('data-pm-android-store')) return;
+    var u = playFor(a.getAttribute('href'));
+    if (!u || paired(a)) return;
+    a.setAttribute('href', u);
+    a.setAttribute('data-pm-android-store', '1');
+  }
+  function sweep() { document.querySelectorAll('a[href*="apps.apple.com"]').forEach(fix); }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="apps.apple.com"]');
+    if (a) fix(a);
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+</script>

@@ -58,12 +58,14 @@ const alternates = providedAlternates ?? (isLocalizedHome
         url: l.code === 'zh-HK' ? '/' : `/${l.code.toLowerCase()}/`,
     }))
     : []);
+import AndroidStoreLinks from '../components/AndroidStoreLinks.astro';
 ---
 
 <!doctype html>
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
+		<AndroidStoreLinks />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="google-site-verification" content="vvhtX6UkDycwd5jxCOf5IdoJeHAheh_w-VpFmqIx3BM" />
