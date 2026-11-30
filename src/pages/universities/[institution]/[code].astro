@@ -26,6 +26,15 @@ const path = programmePath(p);
 const url = `https://www.jupascalculator.app${path}`;
 const modified = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(snapshot.sourceUpdatedAt));
 const info = enrichmentFor(p);
+// JUPAS 2027 課程頁的 Interview Arrangements 分級（App 資料 interview_arrangement）
+const interviewText = {
+  all: '所有申請人都要面試。',
+  selective: '院校會選擇部分申請人面試。',
+  possible: '申請人可能要參加面試或測試。',
+  special: '只為特殊個案安排面試。',
+  none: '不設面試。',
+  unconfirmed: '面試安排未確認，請查閱院校最新公布。',
+}[p.interview_arrangement];
 const isHkuSocialSciences = slug === 'hku' && p.js_code === 'JS6717';
 const isHkuSocialSciencesElite = slug === 'hku' && p.js_code === 'JS6743';
 // The 2027 joint intake is not a valid denominator for earlier JS6717 applications.
@@ -181,7 +190,7 @@ const faqPairs = [
         ? <p><strong>面試：</strong>不設面試。</p>
         : isHkuSocialSciencesElite
           ? <p><strong>面試：</strong>港大會邀請部分申請人面試，暫列 1 月至 6 月，以港大通知為準。<a href="https://www.admissions.hku.hk/apply/jupas/interview" rel="nofollow">港大面試時間表 ↗</a></p>
-          : p.interview && <p><strong>面試：</strong>此課程設面試。</p>}
+          : interviewText && <p><strong>面試：</strong>{interviewText}</p>}
       {p.other_considerations && <p><strong>其他考慮因素：</strong>{p.other_considerations}</p>}
       <p>Median 是已取錄學生分數的中位數；LQ、UQ 是下、上四分位數。LQ 並非最低錄取線，分數高於 Median 也不代表一定取錄。<a href="/blog/jupas-admission-scores-2026/">閱讀 Median／LQ 的完整讀法</a>。</p>
     </section>

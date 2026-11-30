@@ -23,7 +23,7 @@ FIELDS = [
     'js_code', 'js_code_2024', 'institution', 'faculty', 'title',
     'scoring_method', 'weighting_detail', 'bonus_system', 'score_rules',
     'median', 'uq', 'lq', 'median_2024', 'uq_2024', 'lq_2024',
-    'median_2023', 'uq_2023', 'lq_2023', 'entry_req', 'interview',
+    'median_2023', 'uq_2023', 'lq_2023', 'entry_req', 'interview', 'interview_arrangement',
     'other_considerations', 'data_remark', 'mean',
     # 2026 official results (merged by the app's tool/merge_actual_scores_2026.py)
     'actual_2026_median', 'actual_2026_lq', 'actual_2026_uq',
