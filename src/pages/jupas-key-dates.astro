@@ -6,15 +6,34 @@ import '../styles/guides.css';
 import ScoreAppCta from '../components/ScoreAppCta.astro';
 import StickyStoreBar from '../components/StickyStoreBar.astro';
 
-// Content is generated from the app (app/tool/guides/gen_guides.py), so the
-// website and the app's 重要日子 page always say the same thing.
+// Use the shared app dates as the base, with official-source corrections scoped to this page.
 const url = 'https://www.jupascalculator.app/jupas-key-dates/';
-const title = 'JUPAS 2027 報名日期：12 月 2 日截止｜逾期申請、改選、放榜時間表';
-const description = 'JUPAS 2027 及 2027 文憑試全年日程：10 月 7 日開始報名、12 月 2 日截止，7 月 14 日放榜及改選，8 月 4 日正式遴選結果。逐項列出要做甚麼、費用、錯過的後果，以及 E-APP、內地、台灣、UCAS 報名日期。';
+const title = 'JUPAS 2027 報名日期：12 月 2 日 17:00 截止｜逾期申請、改選、放榜時間表';
+const description = 'JUPAS 2027 及 2027 文憑試全年日程：10 月 7 日開始報名、12 月 2 日 17:00 截止，7 月 14 日放榜及改選，8 月 4 日正式遴選結果。逐項列出要做甚麼、費用、錯過的後果，以及 E-APP、內地、台灣、UCAS 報名日期。';
 const faq = faqFromMyths(keyDates.myths);
-const phases = datesByPhase();
+const jupasDeadlinesUrl = 'https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/application-key-dates-and-deadlines/';
+const hkdsePortalUrl = 'https://www.hkdse.hkeaa.edu.hk/webcenter/content/conn/HKEAA_UCM/path/Enterprise%20Libraries/Contribution%20Folders/web/Public/home_zh_HK.HTML';
+const writtenTimetableUrl = 'https://www.hkeaa.edu.hk/DocLibrary/Circulars/HKDSE/HKDSE_Finalised_Examination_Timetable_for_2027_Examination.pdf';
+const applySteps = ['開設 JUPAS 帳戶', '啟動帳戶並提出入學申請', '繳交 HK$500 申請費', '遞交最多 20 個課程選擇'];
+const websiteCorrections = {
+  '遞交 JUPAS 申請': {
+    url: jupasDeadlinesUrl, cutoff: '17:00',
+    action: { zh: '須在 12 月 2 日 17:00 前完成：' + applySteps.join('、') + '。' },
+    missed: { zh: '錯過正常申請截止後，須按 12 月 4 日起的逾期申請安排辦理，總費用 HK$1,000。' },
+  },
+  '文憑試筆試': {
+    url: writtenTimetableUrl, tentative: false,
+    action: { zh: '核心科：中文 4 月 8 日、英文 4 月 9 至 10 日、數學 4 月 12 日、公民 4 月 13 日。考評局 11 月 6 日通告確認：科技與生活 4 月 7 日、設計與應用科技及英語文學 4 月 20 日、中國文學 4 月 29 日、體育及音樂 5 月 3 日；5 月 4 日為後備日。' },
+  },
+  '確認文憑試考試年份': {
+    url: jupasDeadlinesUrl, cutoff: '17:00',
+    action: { zh: '2027 年 6 月 16 日 17:00 前登入 JUPAS 帳戶確認文憑試考試年份。這是獨立的必須步驟，不屬於 12 月 2 日截止的首四步。' },
+  },
+};
+const withWebsiteCorrection = (d) => ({ ...d, ...websiteCorrections[d.title.zh] });
+const phases = datesByPhase().map((p) => ({ ...p, dates: p.dates.map(withWebsiteCorrection) }));
 // Answer box for 報名／截止 searches, built from the same app-generated dates.
-const pick = (t) => keyDates.dates.find((d) => d.title.zh === t);
+const pick = (t) => phases.flatMap((p) => p.dates).find((d) => d.title.zh === t);
 const applyRows = [
   ['報名及遞交申請', pick('遞交 JUPAS 申請')],
   ['逾期申請', pick('JUPAS 逾期申請')],
@@ -23,7 +42,7 @@ const applyRows = [
 ].filter(([, d]) => d);
 ---
 <Layout title={title} description={description} schemaType="article" productShowcase={false}
-  articleData={{ title, description, url, datePublished: researched, dateModified: researched }}
+  articleData={{ title, description, url, datePublished: researched, dateModified: '2026-11-30' }}
   breadcrumbItems={[{ name: '首頁', url: 'https://www.jupascalculator.app/' }, { name: 'JUPAS 2027 重要日子', url }]}
   faqItems={faq}>
   <header class="uni-nav"><a class="uni-brand" href="/"><img src="/logo-transparent-96.webp" alt="" width="40" height="40" /><span>DSE Jupas 神器</span></a><a href="/universities/">院校收生分數</a><a href="/blog/">升學攻略</a></header>
@@ -42,15 +61,26 @@ const applyRows = [
 
     <section class="article-section" id="apply-deadline">
       <h2>JUPAS 2027 報名日期及截止</h2>
-      <p class="article-copy">JUPAS 2027 報名期為 2026 年 10 月 7 日至 12 月 2 日，申請費 HK$500。錯過截止的同學，可在 12 月 4 日至 2027 年 1 月 13 日逾期申請，但須多付 HK$500 附加費。12 月 4 日起，每次遞交修改後的課程選擇收費 HK$100；放榜後可免費修改一次。</p>
+      <div class="article-copy">
+        <p>JUPAS 2027 正常申請於 <strong>2026 年 12 月 2 日 17:00（香港時間）</strong>截止，須完成以下四步：</p>
+        <ol>{applySteps.map((step) => <li>{step}</li>)}</ol>
+        <p>第 5 步「確認文憑試考試年份」另於 <strong>2027 年 6 月 16 日 17:00（香港時間）</strong>截止。<a href={jupasDeadlinesUrl}>查閱 JUPAS 官方步驟及截止時間</a>。</p>
+        <p>錯過正常申請截止，可在 2026 年 12 月 4 日至 2027 年 1 月 13 日逾期申請，另付 HK$500 附加費。12 月 4 日起，每次遞交修改後的課程選擇收費 HK$100；放榜後可免費修改一次。</p>
+      </div>
       <ul class="deadline-list">
-        {applyRows.map(([label, d]) => <li><strong>{label}</strong><span class="when">{zhRange(d.start, d.end)}</span>{d.fee && <span class="fee">{d.fee.zh}</span>}</li>)}
+        {applyRows.map(([label, d]) => <li><strong>{label}</strong><span class="when">{zhRange(d.start, d.end)}{d.cutoff && ` ${d.cutoff}（香港時間）`}</span>{d.fee && <span class="fee">{d.fee.zh}</span>}</li>)}
       </ul>
     </section>
     <style>.deadline-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.deadline-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 16px;background:#f7f5ed;border-radius:12px}.deadline-list strong{font-size:16px}.deadline-list .when{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.deadline-list .fee{grid-column:1 / -1;font-size:14px;color:#5b6d72}@media(max-width:640px){.deadline-list li{grid-template-columns:1fr}.deadline-list .when{text-align:left}}</style>
 
+    <section class="article-section" id="dse-late-entry">
+      <h2>2027 DSE 逾期報名及更改報考科目</h2>
+      <p class="article-copy">考評局接受 2027 年文憑試逾期報名或更改報考科目的申請期為 <strong>2026 年 11 月 16 日至 12 月 4 日</strong>。如適用，須在 <strong>12 月 8 日 23:59（香港時間）</strong>前繳交附加費及考試費。這是考評局的考試程序，與 JUPAS 大學聯招申請分開。</p>
+      <p class="article-copy"><a href={hkdsePortalUrl}>考評局文憑試網上服務：學校考生及自修生申請指引</a></p>
+    </section>
+
     <nav class="section-nav" aria-label="本頁內容">
-      <a href="#apply-deadline">報名及截止</a><a href="#timeline">時間表</a><a href="#checklist">各階段行動清單</a><a href="#parallel">聯招以外</a><a href="#myths">常見誤解</a><a href="#sources">資料來源</a>
+      <a href="#apply-deadline">報名及截止</a><a href="#dse-late-entry">DSE 補報／改科</a><a href="#timeline">時間表</a><a href="#checklist">各階段行動清單</a><a href="#parallel">聯招以外</a><a href="#myths">常見誤解</a><a href="#sources">資料來源</a>
     </nav>
 
     <ScoreAppCta compact eyebrow="DSE Jupas 神器 App" heading="把 JUPAS 日子及行動清單放在手機" body="App 內「重要日子」顯示下一個日子的倒數，各階段行動清單可逐項剔選；另可輸入 DSE 成績，計算各課程分數。" />
@@ -63,9 +93,9 @@ const applyRows = [
           <h3>{p.name.zh}（{p.span.zh}）</h3>
           <ol class="date-list">
             {p.dates.map((d) => (
-              <li class="date-item" data-start={d.start} data-end={d.end ?? ''} data-title={d.title.zh}>
+              <li class="date-item" data-start={d.start} data-end={d.end ?? ''} data-title={d.title.zh} data-cutoff={d.cutoff}>
                 <div class="date-head">
-                  <span>{zhRange(d.start, d.end)}</span>
+                  <span>{zhRange(d.start, d.end)}{d.cutoff && ` ${d.cutoff}（香港時間）`}</span>
                   <span class={`tag ${d.tag}`}>{TAG_LABELS[d.tag]}</span>
                   {d.tentative && <span class="tag warn">暫定</span>}
                   <span class="countdown"></span>
@@ -88,7 +118,7 @@ const applyRows = [
         {phases.map((p) => (
           <>
             <h3>{p.name.zh}（{p.span.zh}）</h3>
-            <ul>{keyDates.checklists[p.key].map((i) => <li>{i.zh}</li>)}</ul>
+            <ul>{keyDates.checklists[p.key].map((i) => <li>{p.key === 'exam' && i.zh.startsWith('6 月 16 日前') ? '2027 年 6 月 16 日 17:00（香港時間）前登入 JUPAS 確認文憑試考試年份。' : i.zh}</li>)}</ul>
           </>
         ))}
         <p>排 Band A 的方法可參考<a href="/blog/jupas-band-a-strategy/">JUPAS 志願排序指南</a>；放榜後改選的步驟見<a href="/blog/jupas-change-of-choices-guide/">JUPAS 改選攻略</a>。</p>
@@ -125,25 +155,26 @@ const applyRows = [
 
     <section class="article-section" id="sources">
       <h2>資料來源</h2>
-      <ul class="source-list">{keyDates.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.zh}</a></li>)}</ul>
-      <p class="fine-print">資料整理於 {researched}。非官方資訊，日期及費用以 JUPAS、考評局及各院校公布為準。</p>
+      <ul class="source-list">{keyDates.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.zh}</a></li>)}<li><a href={hkdsePortalUrl}>考評局：文憑試逾期報名及更改報考科目</a></li><li><a href={writtenTimetableUrl}>考評局：2027 年文憑試最終考試時間表（2026 年 11 月 6 日通告）</a></li></ul>
+      <p class="fine-print">資料整理於 {researched}，上述報名截止及筆試日程於 2026-11-30 核對。非官方資訊，日期及費用以 JUPAS、考評局及各院校公布為準。</p>
     </section>
   </main>
   <StickyStoreBar text="在手機查看 JUPAS 日子倒數" />
   <script is:inline>
     (function () {
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      var day = 86400000;
-      function d(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+      var now = Date.now(), day = 86400000, hktOffset = 8 * 3600000;
+      var today = Math.floor((now + hktOffset) / day) * day - hktOffset;
+      function d(s) { return Date.parse(s + 'T00:00:00+08:00'); }
       var next = null;
       document.querySelectorAll('.date-item').forEach(function (el) {
         var start = d(el.dataset.start), end = el.dataset.end ? d(el.dataset.end) : start;
-        var cd = el.querySelector('.countdown'), text;
-        if (end < today) { el.classList.add('is-passed'); text = '已過'; }
-        else if (start <= today) { var left = Math.round((end - today) / day); text = left === 0 ? '今日截止' : '尚餘 ' + left + ' 日截止'; }
+        var cd = el.querySelector('.countdown'), cutoff = el.dataset.cutoff, text;
+        var endTime = cutoff ? Date.parse((el.dataset.end || el.dataset.start) + 'T' + cutoff + ':00+08:00') : end + day;
+        if (endTime <= now) { el.classList.add('is-passed'); text = '已過'; }
+        else if (start <= today) { var left = Math.round((end - today) / day); text = left === 0 ? (cutoff ? '今日 ' + cutoff + '（香港時間）截止' : '今日截止') : '尚餘 ' + left + ' 日截止'; }
         else { var n = Math.round((start - today) / day); text = n === 1 ? '明日' : n + ' 日後'; }
         cd.textContent = text;
-        if (end >= today && (!next || end < next.end)) next = { el: el, end: end, text: text };
+        if (endTime > now && (!next || endTime < next.endTime)) next = { el: el, endTime: endTime, text: text };
       });
       if (next) {
         next.el.classList.add('is-next');

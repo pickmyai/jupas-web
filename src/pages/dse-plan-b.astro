@@ -4,15 +4,16 @@ import { planB, routeByKey, faqFromMyths, researched } from '../lib/guides';
 import '../styles/universities.css';
 import '../styles/guides.css';
 
-// Content is generated from the app (app/tool/guides/gen_guides.py), so the
-// website and the app's Plan B page always say the same thing.
+// Use the shared app guide as the base, with official-source corrections scoped to this page.
 const url = 'https://www.jupascalculator.app/dse-plan-b/';
 const title = 'DSE 放榜 Plan B｜副學士、自資學士、應用教育文憑、內地及海外升學出路比較';
 const description = '2026 年只有 36.8% 日校考生達資助學士一般要求。按你的文憑試成績，比較自資學士、副學士／高級文憑、VTC、應用教育文憑（DAE，取代毅進）、重考、內地、台灣及海外升學的入學要求、學費、資助及陷阱，並附放榜後時序及留位費退款規則。';
 const faq = faqFromMyths(planB.myths);
+const hkdseFeesUrl = 'https://www.hkeaa.edu.hk/DocLibrary/HKDSE/Exam_Fees/2027ExamFees_HKDSE.pdf';
+const hkdsePortalUrl = 'https://www.hkdse.hkeaa.edu.hk/webcenter/content/conn/HKEAA_UCM/path/Enterprise%20Libraries/Contribution%20Folders/web/Public/home_zh_HK.HTML';
 ---
 <Layout title={title} description={description} schemaType="article" productShowcase={false}
-  articleData={{ title, description, url, datePublished: researched, dateModified: researched }}
+  articleData={{ title, description, url, datePublished: researched, dateModified: '2026-11-30' }}
   breadcrumbItems={[{ name: '首頁', url: 'https://www.jupascalculator.app/' }, { name: 'DSE 放榜 Plan B', url }]}
   faqItems={faq}>
   <header class="uni-nav"><a class="uni-brand" href="/"><img src="/logo-transparent-96.webp" alt="" width="40" height="40" /><span>DSE Jupas 神器</span></a><a href="/universities/">院校收生分數</a><a href="/blog/">升學攻略</a></header>
@@ -53,9 +54,13 @@ const faq = faqFromMyths(planB.myths);
         <div class="route" id={`route-${r.key}`}>
           <h3>{r.title.zh}</h3>
           <p class="tagline">{r.tagline.zh}</p>
-          <dl>{r.fields.map((f) => <><dt>{f.label.zh}</dt><dd>{f.value.zh}</dd></>)}</dl>
+          <dl>{r.fields.map((f) => <><dt>{f.label.zh}</dt><dd>{r.key === 'retake' && f.label.en === 'Registration' ? <>
+            2027 年自修生正常報名已於 2026 年 10 月 7 日截止。逾期報名或更改報考科目的申請期為 <strong>2026 年 11 月 16 日至 12 月 4 日</strong>；如適用，須在 <strong>12 月 8 日 23:59（香港時間）</strong>前繳交附加費及考試費。這是考評局的考試程序，不是 JUPAS 逾期申請。<a href={hkdsePortalUrl}>查閱考評局自修生指引</a>。
+          </> : r.key === 'retake' && f.label.en === 'Fees' ? <>
+            自修生基本費 HK$619。持香港永久性居民身份證者，甲類中國語文或英國語文每科 HK$808，其他科目每科 HK$540；不持該證件者，兩類科目費分別為 HK$2,058 及 HK$1,790。逾期或改科可能另收附加費，以考評局繳費通知為準。
+          </> : f.value.zh}</dd></>)}</dl>
           <ul class="pitfalls">{r.pitfalls.map((x) => <li>{x.zh}</li>)}</ul>
-          <p class="src"><a href={r.url} rel="noopener" target="_blank">官方資料</a></p>
+          <p class="src"><a href={r.key === 'retake' ? hkdseFeesUrl : r.url} rel="noopener" target="_blank">官方資料</a></p>
         </div>
       ))}
     </section>
@@ -70,6 +75,7 @@ const faq = faqFromMyths(planB.myths);
         <h3>報讀副學士前要問院校的問題</h3>
         <ol style="padding-left:24px;list-style:decimal">{planB.adQuestions.map((x) => <li>{x.zh}</li>)}</ol>
         <h3>決定重考前的自我檢查</h3>
+        <p>考慮報考 2027 年文憑試？先查看<a href="#route-retake">重考報名及繳費日期</a>。</p>
         <ul>{planB.retakeCheck.map((x) => <li>{x.zh}</li>)}</ul>
         <p>各項截止日子見 <a href="/jupas-key-dates/">JUPAS 2027 重要日子</a>；放榜後改選步驟見<a href="/blog/jupas-change-of-choices-guide/">JUPAS 改選攻略</a>。</p>
       </div>
@@ -90,7 +96,7 @@ const faq = faqFromMyths(planB.myths);
     <section class="article-section" id="sources">
       <h2>資料來源</h2>
       <ul class="source-list">{planB.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label.zh}</a></li>)}</ul>
-      <p class="fine-print">資料整理於 {researched}。非官方資訊，學費、資助額及日期以各院校及政府部門公布為準。</p>
+      <p class="fine-print">資料整理於 {researched}，文憑試逾期報名及繳費日期於 2026-11-30 核對。非官方資訊，學費、資助額及日期以各院校及政府部門公布為準。</p>
     </section>
   </main>
 </Layout>
