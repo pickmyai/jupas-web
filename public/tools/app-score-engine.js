@@ -1528,46 +1528,47 @@ ax(a){if(a==null)return null
 if(typeof a=="number")return B.c.O(a)
 if(typeof a=="string")return A.cu(B.b.T(a),null)
 return null},
-h9(a4){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c="actual_2026_requires_engine",b="actual_2026_formula_year",a="scoring_2026",a0="scoring_formula_year",a1="scoring_2027",a2=B.a.W(A.l([A.M(a4.i(0,"actual_2026_median")),A.M(a4.i(0,"actual_2026_lq")),A.M(a4.i(0,"actual_2026_uq")),A.M(a4.i(0,"actual_2026_mean"))],u.c),new A.cw()),a3=!1
-if(B.b5.p(0,a4.i(0,c)))if(J.y(a4.i(0,b),2026)){t=u.f
-t=t.b(a4.i(0,a))&&J.y(t.a(a4.i(0,a)).i(0,a0),2026)
-a3=t}if(a3){t=u.N
+h9(a5){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c="actual_2026_requires_engine",b="actual_2026_formula_year",a="scoring_2026",a0="scoring_formula_year",a1="scoring_2027",a2="actual_2026_comparable_to_calculator",a3=B.a.W(A.l([A.M(a5.i(0,"actual_2026_median")),A.M(a5.i(0,"actual_2026_lq")),A.M(a5.i(0,"actual_2026_uq")),A.M(a5.i(0,"actual_2026_mean"))],u.c),new A.cw()),a4=!1
+if(B.b5.p(0,a5.i(0,c)))if(J.y(a5.i(0,b),2026)){t=u.f
+t=t.b(a5.i(0,a))&&J.y(t.a(a5.i(0,a)).i(0,a0),2026)
+a4=t}if(a4){t=u.N
 s=u.z
-r=A.eT(a4,t,s)
-r.t(0,u.f.a(a4.i(0,a)).L(0,t,s))
-q=r}else if(J.y(a4.i(0,c),"cityu_2027")&&J.y(a4.i(0,b),2027)&&u.f.b(a4.i(0,a1))){t=u.N
+r=A.eT(a5,t,s)
+r.t(0,u.f.a(a5.i(0,a)).L(0,t,s))
+q=r}else if(J.y(a5.i(0,c),"cityu_2027")&&J.y(a5.i(0,b),2027)&&u.f.b(a5.i(0,a1))){t=u.N
 s=u.z
-r=A.eT(a4,t,s)
-r.t(0,u.f.a(a4.i(0,a1)).L(0,t,s))
-q=r}else q=a4
-if(a2)p=!J.y(a4.i(0,"actual_2026_comparable_to_calculator"),!1)||q!==a4
+r=A.eT(a5,t,s)
+r.t(0,u.f.a(a5.i(0,a1)).L(0,t,s))
+q=r}else q=a5
+if(a3)p=!J.y(a5.i(0,a2),!1)||q!==a5
 else p=!1
-o=!J.y(a4.i(0,"historical_reference_unverified"),!0)&&!J.y(a4.i(0,"actual_2026_prior_reference_is_2025"),!1)
-t=a4.i(0,"js_code")
+o=!J.y(a5.i(0,"historical_reference_unverified"),!0)&&!J.y(a5.i(0,"actual_2026_prior_reference_is_2025"),!1)
+t=a5.i(0,"js_code")
 t=J.B(t==null?"":t)
-s=a4.i(0,"institution")
+s=a5.i(0,"institution")
 s=J.B(s==null?"":s)
-r=a4.i(0,"faculty")
+r=a5.i(0,"faculty")
 J.B(r==null?"":r)
-r=a4.i(0,"title")
+r=a5.i(0,"title")
 J.B(r==null?"":r)
-r=a4.i(0,"title_en")
+r=a5.i(0,"title_en")
 if(r!=null)J.B(r)
 r=q.i(0,"scoring_method")
 r=B.b.T(J.B(r==null?"":r))
 n=A.aX(q.i(0,"weighting_detail"))
 m=J.y(q.i(0,"bonus_system"),!0)
-if(!p)A.M(a4.i(0,"median"))
-if(!p)A.M(a4.i(0,"uq"))
-if(!p)A.M(a4.i(0,"lq"))
-if(!p)A.M(a4.i(0,"mean"))
+if(!p)A.M(a5.i(0,"median"))
+if(!p)A.M(a5.i(0,"uq"))
+if(!p)A.M(a5.i(0,"lq"))
+if(!p)A.M(a5.i(0,"mean"))
+if(o)if(p)if(a5.i(0,a2)==null)if(a5.i(0,c)==null)if(a5.i(0,b)==null)a5.i(0,a0)
 l=A.ax(q.i(0,a0))
 if(l==null)l=p?2026:2025
-if(o)A.M(a4.i(0,"mean"))
+if(o)A.M(a5.i(0,"mean"))
 k=u.S
 k=A.a1(k,k)
 j=u.Y
-i=j.a(a4.i(0,"score_history_formula_years"))
+i=j.a(a5.i(0,"score_history_formula_years"))
 if(i==null){i=u.z
 i=A.a1(i,i)}i=i.gR()
 i=i.gq(i)
@@ -1575,41 +1576,41 @@ while(i.k()){h=i.gn()
 g=A.eE(J.B(h.a))
 h=A.ax(h.b)
 h.toString
-k.u(0,g,h)}if(!(!a2||!o))A.M(a4.i(0,"median"))
-if(!(!a2||!o))A.M(a4.i(0,"uq"))
-if(!(!a2||!o))A.M(a4.i(0,"lq"))
-A.ax(a4.i(0,b))
-A.aX(a4.i(0,"actual_2026_source"))
-A.M(a4.i(0,"median_2024"))
-A.M(a4.i(0,"uq_2024"))
-A.M(a4.i(0,"lq_2024"))
-A.M(a4.i(0,"median_2023"))
-A.M(a4.i(0,"uq_2023"))
-A.M(a4.i(0,"lq_2023"))
-A.ax(a4.i(0,"quota"))
-A.ax(a4.i(0,"admitted"))
-A.ax(a4.i(0,"band_a_apply"))
-A.ax(a4.i(0,"band_a_offer"))
+k.u(0,g,h)}if(!(!a3||!o))A.M(a5.i(0,"median"))
+if(!(!a3||!o))A.M(a5.i(0,"uq"))
+if(!(!a3||!o))A.M(a5.i(0,"lq"))
+A.ax(a5.i(0,b))
+A.aX(a5.i(0,"actual_2026_source"))
+A.M(a5.i(0,"median_2024"))
+A.M(a5.i(0,"uq_2024"))
+A.M(a5.i(0,"lq_2024"))
+A.M(a5.i(0,"median_2023"))
+A.M(a5.i(0,"uq_2023"))
+A.M(a5.i(0,"lq_2023"))
+A.ax(a5.i(0,"quota"))
+A.ax(a5.i(0,"admitted"))
+A.ax(a5.i(0,"band_a_apply"))
+A.ax(a5.i(0,"band_a_offer"))
 k=A.aX(q.i(0,"entry_req"))
-i=J.y(a4.i(0,"interview"),!0)
-h=A.aX(a4.i(0,"other_considerations"))
+i=J.y(a5.i(0,"interview"),!0)
+h=A.aX(a5.i(0,"other_considerations"))
 j=j.a(q.i(0,"score_rules"))
 j=j==null?null:j.L(0,u.N,u.z)
 g=A.bQ(q.i(0,"calculator_note"))
-if((g==null?A.bQ(a4.i(0,"actual_2026_note")):g)==null)A.bQ(a4.i(0,"data_remark"))
-A.ax(a4.i(0,"grad_salary_k"))
-A.aX(a4.i(0,"grad_salary_cat"))
-J.y(a4.i(0,"offered_2027"),!1)
+if((g==null?A.bQ(a5.i(0,"actual_2026_note")):g)==null)A.bQ(a5.i(0,"data_remark"))
+A.ax(a5.i(0,"grad_salary_k"))
+A.aX(a5.i(0,"grad_salary_cat"))
+J.y(a5.i(0,"offered_2027"),!1)
 g=A.l([],u.s)
-f=u.g.a(a4.i(0,"successor_codes_2027"))
+f=u.g.a(a5.i(0,"successor_codes_2027"))
 if(f==null)f=B.p
 e=f.length
 d=0
 for(;d<f.length;f.length===e||(0,A.t)(f),++d)g.push(J.B(f[d]))
-A.bQ(a4.i(0,"title_2026"))
-A.bQ(a4.i(0,"title_en_2026"))
-J.y(a4.i(0,"is_new_2027"),!0)
-return new A.cv(t,s,r,n,m,l,a3,k,i,h,j)},
+A.bQ(a5.i(0,"title_2026"))
+A.bQ(a5.i(0,"title_en_2026"))
+J.y(a5.i(0,"is_new_2027"),!0)
+return new A.cv(t,s,r,n,m,l,a4,k,i,h,j)},
 cv:function cv(a,b,c,d,e,f,g,h,i,j,k){var _=this
 _.a=a
 _.b=b
@@ -1618,10 +1619,10 @@ _.r=d
 _.w=e
 _.at=f
 _.ax=g
-_.p4=h
-_.R8=i
-_.RG=j
-_.rx=k},
+_.R8=h
+_.RG=i
+_.rx=j
+_.ry=k},
 cw:function cw(){},
 hn(a){var t,s,r,q,p,o,n,m,l=null,k=a.a,j=a.$ti.h("4?"),i=u.g.a(j.a(k.i(0,"subjects")))
 if(i==null)t=l
@@ -3109,20 +3110,20 @@ s=a.r
 if(s==null)s=""
 t=t.b.test(s)}else t=!1
 return t?2:0}return this.v(a,b,c,a.w)},
-v(a,b,c,d){var t,s,r,q=a.rx
+v(a,b,c,d){var t,s,r,q=a.ry
 q=q==null?null:q.$ti.h("4?").a(q.a.i(0,"grade_point_overrides"))
 t=u.Y
 t.a(q)
 s=t.a(q==null?null:q.i(0,b.a))
 r=s==null?null:s.i(0,c.b)
 return typeof r=="number"?r:b.aA(c,d)},
-aY(a,b,c){var t=a.rx
+aY(a,b,c){var t=a.ry
 t=t==null?null:t.$ti.h("4?").a(t.a.i(0,"unsupported_grade_keys"))
 u.Y.a(t)
 t=t==null?null:t.i(0,b.a)
 u.g.a(t)
 return(t==null?null:B.a.p(t,c.b))===!0},
-Y(a){var t=a.rx
+Y(a){var t=a.ry
 return J.y(t==null?null:t.$ti.h("4?").a(t.a.i(0,"weighted_cap_priority")),"weighted_score")},
 bD(c8){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6="(?:\u7406\u79d1|\u9078\u4fee)\\s*:\\s*([^)\uff09]+)",c7=c8.r
 if(c7==null)return B.a6
@@ -3339,7 +3340,7 @@ e=a0
 l=i}}}if(l!=null){s.j(0,l)
 f=c3.i(0,l)
 if(d>(f==null?0:f))c3.u(0,l,d)}}}a5=A.a1(c1,c2)
-c1=c8.rx
+c1=c8.ry
 c1=c1==null?c0:c1.$ti.h("4?").a(c1.a.i(0,"weighting_groups"))
 u.g.a(c1)
 if(c1==null)c1=B.p
@@ -3421,7 +3422,7 @@ r.j(0,n)}return s},
 ar(a,b){return this.V(a,b,B.q,!1,null,!1,!1)},
 a7(a,b,c){return this.V(a,b,B.q,c,null,!1,!1)},
 bk(a,b,c){return this.V(a,b,c,!1,null,!1,!1)},
-aW(a){var t,s=a.rx
+aW(a){var t,s=a.ry
 s=s==null?null:s.$ti.h("4?").a(s.a.i(0,"selection_slots"))
 u.g.a(s)
 if(s==null)return B.ao
@@ -3505,11 +3506,11 @@ s=t.h("h<1>")
 t=A.o(new A.h(a,t.h("k(1)").a(new A.d7()),s),s.h("b.E"))
 return t},
 aK(e0,e1,e2){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5,d6,d7=this,d8=null,d9="exclusive_subject_groups"
-if(e2){t=e1.rx
+if(e2){t=e1.ry
 t=J.y(t==null?d8:t.$ti.h("4?").a(t.a.i(0,"exclusive_group_selection")),"maximise_total")}else t=!1
 if(t){t=u.W
 s=A.l([e0],t)
-r=e1.rx
+r=e1.ry
 r=r==null?d8:r.$ti.h("4?").a(r.a.i(0,d9))
 u.g.a(r)
 if(r==null)r=B.p
@@ -3543,7 +3544,7 @@ b0=t.b.test(r)
 b1=d7.bd(e1,d7.bj(e1,d7.aH(e0,a8,a9,b0,e1)))
 b2=A.O(e1.f," ","")
 b3=d7.aW(e1)
-t=e1.rx
+t=e1.ry
 r=t==null
 q=r?d8:t.$ti.h("4?").a(t.a.i(0,d9))
 p=u.g
@@ -3771,7 +3772,7 @@ t=a.a
 if(new A.G(t,A.e(t).h("G<1,2>")).W(0,new A.dY()))return s
 if(!(a.C(B.l).d>=3&&a.C(B.f).d>=3&&a.C(B.i).d>=2))return s
 return B.b3},
-bi(d4,d5){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1=this,c2=null,c3="minimum_requirements",c4="count",c5=d5.b,c6=B.b.b5(d5.a,"JSS"),c7=c5==="HKMU"||c5==="\u90fd\u6703\u5927\u5b78",c8=c6||c7||c5==="LingU"||c5==="EdUHK"||c5==="\u5dba\u5357\u5927\u5b78"||c5==="\u6559\u5927"?2:3,c9=c6?1:2,d0=d5.rx,d1=d0==null,d2=d1?c2:d0.$ti.h("4?").a(d0.a.i(0,c3)),d3=u.Y
+bi(d4,d5){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1=this,c2=null,c3="minimum_requirements",c4="count",c5=d5.b,c6=B.b.b5(d5.a,"JSS"),c7=c5==="HKMU"||c5==="\u90fd\u6703\u5927\u5b78",c8=c6||c7||c5==="LingU"||c5==="EdUHK"||c5==="\u5dba\u5357\u5927\u5b78"||c5==="\u6559\u5927"?2:3,c9=c6?1:2,d0=d5.ry,d1=d0==null,d2=d1?c2:d0.$ti.h("4?").a(d0.a.i(0,c3)),d3=u.Y
 d3.a(d2)
 t=d2==null?c2:d2.L(0,u.N,u.z)
 d2=t==null
@@ -3845,8 +3846,8 @@ a9=new A.h(new A.G(d3,p),o.a(new A.dB(c1,d5,c8)),l).gm(0)
 if(d2&&a9<c9)B.a.j(a8,"\u9700 "+c9+" \u79d1\u9078\u4fee\u9054 L"+c8)
 if(a8.length!==0)return new A.Z(B.r,B.a.D(a8,"\u3001"))
 if(s)b0=""
-else{d2=d5.p4
-b0=B.b.T(d2==null?"":d2)}b1=d5.RG
+else{d2=d5.R8
+b0=B.b.T(d2==null?"":d2)}b1=d5.rx
 if(b1==null)b1=""
 for(d2=A.n("\u4ee5\u4e0b([\u4e00\u4e8c\u516912])\u79d1\u9078\u4fee\u53d6\u5f97\\s*Lv\\.?\\s*([1-5])\\s*[\ufe30:]\\s*(.+?)(?=\u4ee5\u4e0b[\u4e00\u4e8c\u516912]\u79d1\u9078\u4fee|\u82e5|\u512a\u5148\u8003\u616e|\u7533\u8acb\u4eba|$)",!0).K(0,b0),d2=new A.V(d2.a,d2.b,d2.c),s=u.F,b2=!1;d2.k();){b3=d2.d
 k=(b3==null?s.a(b3):b3).b
@@ -3890,10 +3891,10 @@ B.a.P(b8,new A.dt())
 b9=A.eu(b8,0,A.fq(6,c4,u.S),A.f(b8).c).S(0,0,new A.du(),u.i)
 c0=new A.h(new A.G(d3,p),o.a(new A.dv()),l).gm(0)
 if(b8.length<6||b9<40||c0<4)return B.b0}d2=!0
-if(!d5.R8)if(!b2){if(d1)d0=c2
+if(!d5.RG)if(!b2){if(d1)d0=c2
 else{d0=d0.$ti.h("4?").a(d0.a.i(0,c3))
 d0=d0==null?c2:J.fN(d0,"conditional_note")}if(d0==null){d0=A.n("#REF!|\u9762\u8a66|portfolio|\u4f5c\u54c1\u96c6|\u500b\u5225|interview|\u7504\u9078|\u8a66\u6f14|\u9ad4\u80fd|\u80fd\u529b\u50be\u5411|\u905e\u4ea4|8\u7d1a",!0)
-d1=d5.p4
+d1=d5.R8
 if(d1==null)d1=""
 d0=d0.b.test(d1+b1)}else d0=d2}else d0=d2
 else d0=d2
@@ -3999,7 +4000,7 @@ $2(a,b){var t,s,r,q=u.T
 q.a(a)
 q.a(b)
 q=this.b
-t=q.rx
+t=q.ry
 if(J.y(t==null?null:t.$ti.h("4?").a(t.a.i(0,"selection_basis")),"unweighted_best_n")){t=this.a
 s=this.c
 r=B.c.E(t.v(q,b.a,b.b,s),t.v(q,a.a,a.b,s))
@@ -4023,7 +4024,7 @@ u.T.a(a)
 t=p.b
 s=a.a
 if(p.a.aY(t,s,a.b))return!1
-r=t.rx
+r=t.ry
 q=r==null
 if(J.y(q?null:r.$ti.h("4?").a(r.a.i(0,"exclude_applied_learning")),!0)&&s.y)return!1
 if(J.y(q?null:r.$ti.h("4?").a(r.a.i(0,"exclude_other_languages")),!0)&&s.z)return!1
@@ -4257,7 +4258,7 @@ q=t.a(r.i(0,"subjects"))
 if(q==null)p=a8
 else{s=A.f(q)
 o=s.h("J<1,a>")
-p=A.co(new A.J(q,s.h("b<a>(1)").a(new A.dj()),o),o.h("b.E"))}for(s=a7.d.a,s=new A.G(s,A.e(s).h("G<1,2>")).gq(0),o=a9+1,n=u.j,m=a7.e,l=m.rx,k=u.I,j=a7.r,i=a7.f,h=a7.a,g=m.w,f=p!=null,e=a7.c,d=e.a,e=e.$ti.h("4?");s.k();){c=s.d
+p=A.co(new A.J(q,s.h("b<a>(1)").a(new A.dj()),o),o.h("b.E"))}for(s=a7.d.a,s=new A.G(s,A.e(s).h("G<1,2>")).gq(0),o=a9+1,n=u.j,m=a7.e,l=m.ry,k=u.I,j=a7.r,i=a7.f,h=a7.a,g=m.w,f=p!=null,e=a7.c,d=e.a,e=e.$ti.h("4?");s.k();){c=s.d
 b=c.a
 a=!0
 if(!b.d)if(!b0.p(0,b)){a0=c.b
