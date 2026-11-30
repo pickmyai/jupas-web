@@ -6,6 +6,7 @@ import '../../styles/score-hub.css';
 import ScoreAppCta from '../../components/ScoreAppCta.astro';
 import StickyStoreBar from '../../components/StickyStoreBar.astro';
 import HeroAppCta from '../../components/HeroAppCta.astro';
+import JupasRegistrationNotice from '../../components/JupasRegistrationNotice';
 
 const schoolEntries = Object.entries(schools).map(([slug, school]) => {
   const programmes = programmesFor(school.code).sort((a, b) => a.js_code.localeCompare(b.js_code));
@@ -31,6 +32,7 @@ const sources = publishedSchools.flatMap(({ slug, school, published }) =>
       <h1>JUPAS 收分 2026</h1>
       <p class="hero-intro">查看各院校已公布的 2026 取錄分數，分清中位數、平均分和四分位數；城大按 2027 公式重算的分數另有標示。</p>
       <HeroAppCta text="在 App 輸入一次 DSE 成績，按每個課程的計分方法計算分數，並即時看到與歷年 Median、LQ 相差多少。" />
+      <div class="mt-4"><JupasRegistrationNotice client:load placement="universities" /></div>
       <p class="hub-update">{snapshot.programmes.length} 個課程 · {publishedCount} 個已有 2026 數據 · 收分資料更新 <time datetime={updatedDate}>{displayDate}</time></p>
       <nav class="section-nav" aria-label="本頁內容"><a href="#quick-scores">全部課程收分</a><a href="#schools">院校介紹及年份</a><a href="#sources">官方資料來源</a></nav>
     </header>
