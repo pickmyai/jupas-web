@@ -14,13 +14,7 @@ html {
   --rule: #a5ada2;
   background: var(--paper);
   color: var(--ink);
-  font:
-    16px/1.55 -apple-system,
-    BlinkMacSystemFont,
-    "PingFang HK",
-    "Noto Sans TC",
-    system-ui,
-    sans-serif;
+  font: 400 16px/1.55 "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 html.dark {
@@ -40,7 +34,8 @@ body {
 }
 button,
 select,
-input {
+input,
+textarea {
   font: inherit;
 }
 button {
@@ -116,7 +111,6 @@ p {
 }
 h1,
 h2 {
-  font-family: "Songti TC", "Noto Serif TC", Georgia, serif;
   font-weight: 750;
   letter-spacing: 0.015em;
   line-height: 1.24;
@@ -232,20 +226,15 @@ summary {
   font-weight: 650;
 }
 summary:before {
-  content: "▸";
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 4px solid transparent;
+  border-inline-start: 6px solid currentColor;
   margin-inline-end: 7px;
 }
 details[open] > summary:before {
-  content: "▾";
-}
-.strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  padding: 8px 0;
-  color: var(--quiet);
-  font-weight: 600;
-  font-size: 0.83rem;
+  transform: rotate(90deg);
 }
 .grid {
   display: grid;

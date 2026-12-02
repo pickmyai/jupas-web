@@ -494,6 +494,121 @@ function option(id, label) {
   const [defaultLabel, delta, future, unlock] = paths[id];
   return { id, label: label || defaultLabel, delta, future, unlock };
 }
+// At the placement a previous choice opens one invitation. Ties favour the earlier experience.
+const placements = [
+  {
+    matches: ["make", "archive", "show"],
+    label: "帶作品去試講~Present your own work",
+    next: "你試過向人講解自己嘅作品，下次展示時有個具體例子。~You now have a specific example to talk through the next time you show your work.",
+    future:
+      "留一個下午展示作品，少咗時間做功課。~Set aside an afternoon to present your work. That leaves less time for coursework.",
+    result:
+      "導師睇完冇問你攞幾多分，只係指住你改過嗰一角：「點解最後揀咗呢個做法？」今次你有嘢可以親手指畀佢睇。~The supervisor doesn’t ask for your grade. They point to a change you made. “Why did you settle on this?” You can show them yourself.",
+    delta: { contact: 4, study: -2 },
+    unlock: "show",
+    art: "studio",
+  },
+  {
+    matches: ["study", "notes", "tutor"],
+    label: "用舊筆記帶新人試做~Coach a newcomer using your notes",
+    next: "新同學用得明呢份筆記。你下次可以用佢帶一次溫習組。~A newcomer could follow the notes. You can use them to lead a study session.",
+    future:
+      "花一晚準備，試清楚自己識做同教得明有咩分別。~Spend an evening preparing, then find out which parts you can explain to someone new.",
+    result:
+      "新人喺你以為最容易嗰步停低。你將筆記拆成兩步，佢終於自己做得完。~The newcomer gets stuck at the step you thought easiest. You divide it in two. This time they finish without you.",
+    delta: { study: 5, health: -2 },
+    unlock: "tutor",
+    art: "library",
+  },
+  {
+    matches: ["earn", "venture", "fund", "pitch", "preorder"],
+    label: "跟主管核一張訂單~Review an order with the supervisor",
+    next: "你留低一張計入包裝工時嘅表，下次唔使用估。~You keep a costing sheet that includes packing time for the next order.",
+    future:
+      "借一個下午查成本；同一晚嘅私人安排要改期。~Set aside the afternoon to check the costs and move your evening plans.",
+    result:
+      "你對過工時，發現張單漏咗包裝嗰半個鐘。主管將鉛筆交畀你：「呢行你補返。」~You check the hours and find half an hour of packing missing. The supervisor hands you the pencil. “Add that line yourself.”",
+    delta: { study: 4, mood: -2 },
+    unlock: "notes",
+    art: "market",
+  },
+  {
+    matches: [
+      "family",
+      "friend",
+      "help",
+      "keep",
+      "partner",
+      "meal",
+      "handover",
+      "ching",
+      "him",
+      "date",
+      "platonic",
+      "reschedule",
+    ],
+    label: "同拍檔一齊接見街坊~Meet a visitor alongside your partner",
+    next: "拍檔記得今次點分工，下次遇到難題可以再搵對方。~Your partner remembers how you shared this interview and can help with a later task.",
+    future:
+      "用半日同人做訪談，返去要遲啲先開始做功課。~Spend half a day interviewing together and start your coursework later.",
+    result:
+      "對方話「冇問題」就收起張表。你留低等多陣，佢先講要趕尾班車。拍檔將下一次會面改早。~The visitor says everything is fine and folds the form. You give them a moment. They admit they need the last bus. Your partner moves the next meeting earlier.",
+    delta: { contact: 5, study: -2 },
+    unlock: "partner",
+    art: "placement",
+  },
+  {
+    matches: ["rest", "fresh", "pass"],
+    label: "試跟一更早班~Try an early shift",
+    next: "你而家知道自己幾點最有精神，下次可以預留嗰段時間試難題。~You know which hours suit your energy and can set them aside for a demanding task.",
+    future:
+      "留返今晚早瞓，親眼睇一次開工前點準備。~Keep tonight free for sleep and see how the team prepares before opening.",
+    result:
+      "天未光，你已經企喺第一個到嘅同事旁邊。開門前十分鐘，原來要做三件客人永遠睇唔到嘅事。~Before dawn you stand beside the first person in. In the ten minutes before opening you see three things customers never notice.",
+    delta: { study: 4, mood: -1 },
+    unlock: "fresh",
+    art: "shift",
+  },
+];
+
+function placementInvitation(r) {
+  if (r.version < 3 || r.term !== 4 || r.scene.due || r.flags.placementSeen)
+    return null;
+  const past = r.log.filter((e) => e.term < 4);
+  const signature = past.find((e) => e.watchSigned);
+  if (signature)
+    return {
+      id: "placement",
+      label: "帶親筆舊相去文物庫~Take the signed print to the archive",
+      next: "館員記低咗相嘅出處。你下次展示作品，有何師傅親筆嗰句做根據。~The archivist records the source. Next time you show the photograph you can point to Mr Ho’s own words.",
+      future:
+        "用半日講清楚相嘅出處；今日少半日做其他功課。~Spend half a day explaining the print’s source, with less time for other coursework.",
+      result:
+        "館員冇問部相機幾貴，只問：「你點知相入面係邊個？」你將相翻到背面。何師傅嗰行鉛筆字，三年級第一次派上用場。~The archivist doesn’t ask about your camera. “How do you know who’s in the picture?” You turn the print over. For the first time in third year, Mr Ho’s pencilled line answers for you.",
+      delta: { study: 5, mood: 3, health: -2 },
+      unlock: "show",
+      art: "watch-print",
+      source: signature,
+    };
+  let best = null,
+    score = 0,
+    earliest = past.length;
+  for (const offer of placements) {
+    const matches = past.filter((e) => offer.matches.includes(e.action));
+    if (!matches.length) continue;
+    const first = past.indexOf(matches[0]);
+    if (
+      matches.length > score ||
+      (matches.length === score && first < earliest)
+    ) {
+      best = { ...offer, id: "placement", source: matches[0] };
+      score = matches.length;
+      earliest = first;
+    }
+  }
+  return best;
+}
+
 export function actions(r, ep) {
   if (r.phase !== "event") return [];
   const opts = [];
@@ -547,6 +662,14 @@ export function actions(r, ep) {
   }
   for (const fallback of ["rest", "study", "family"])
     if (opts.length < 3) add(fallback);
+  const invitation = placementInvitation(r);
+  if (invitation) {
+    // Keep a promised follow-up reachable alongside the invitation.
+    const first = opts.slice(0, 2);
+    const follow = opts.find((o) => o.id === r.scene.follow?.id);
+    if (follow && !first.includes(follow)) first[1] = follow;
+    return [invitation, ...first];
+  }
   return opts.slice(0, 3);
 }
 export const impactLabels = {
@@ -585,10 +708,12 @@ export function preview(r, o) {
   return out;
 }
 export function choose(r, ep, id, sideStory) {
-  const o = actions(r, ep).find((x) => x.id === id);
+  const available = actions(r, ep);
+  const o = available.find((x) => x.id === id);
   if (!o) return false;
   const { undo, ...previous } = r;
   r.undo = copy(previous);
+  if (available.some((x) => x.id === "placement")) r.flags.placementSeen = true;
   const delta = preview(r, o);
   for (const [key, n] of Object.entries(delta)) {
     const k = key === "familyTime" ? "sister" : key;
@@ -628,7 +753,7 @@ export function choose(r, ep, id, sideStory) {
       "阿澄收起相機，問你想揀邊場戲。~Ching puts her camera away and asks which screening you prefer.",
     him: "阿謙圈起放映時間，話片尾有樣嘢想同你傾。~Him circles a screening and wants to talk about the ending.",
   };
-  let result = receipts[id] || o.label,
+  let result = o.result || receipts[id] || o.label,
     why = o.future;
   r.pending = o.unlock ? { id: o.unlock, from: o.label } : null;
   if (id === "help") r.promise = { person: contact(r), label: o.label };
@@ -719,10 +844,18 @@ export function choose(r, ep, id, sideStory) {
     focus: r.scene.focus,
     action: id,
     label: o.label,
+    ...(o.source && {
+      placement: {
+        term: o.source.term,
+        beat: o.source.beat,
+        label: o.source.label,
+        art: o.art,
+      },
+    }),
     result,
     why,
     delta,
-    future: o.watch?.next || o.future,
+    future: o.watch?.next || o.next || o.future,
     follow: r.scene.follow?.id === id,
     ...(o.watch && { watchShot: o.watch.shot, watchSpeaker: o.watch.speaker }),
     ...(o.watch?.item && { watchItem: o.watch.item }),

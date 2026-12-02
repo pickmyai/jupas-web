@@ -18,6 +18,11 @@ const shotPlaces = {
   shift: "兼職收工前~At the end of the shift",
 };
 async function enterWatch(fromLink = false) {
+  if (EDITION < 2) {
+    host.watchLink = true;
+    await host.openVersion(host.latest);
+    return;
+  }
   const matches = (r) =>
     r?.arc === WATCH_ARC &&
     r.version >= 2 &&
@@ -62,7 +67,11 @@ async function enterWatch(fromLink = false) {
 function watchStage(shot, place, caption) {
   const stage = node("figure", null, "watch-stage");
   stage.dataset.shot = shot;
-  const img = photo(shot, watchIllustrations[shot]);
+  const img = photo(
+    shot,
+    watchIllustrations[shot] ||
+      "香港校園生活場景~A scene from Hong Kong student life",
+  );
   img.className = "watch-image";
   const text = node("figcaption");
   text.append(
@@ -94,7 +103,7 @@ function watchPrint(r, key) {
     face.setAttribute("aria-hidden", String(turned));
     reverse.setAttribute("aria-hidden", String(!turned));
     action.textContent = t(
-      turned ? "睇正面 ↶~Front ↶" : "翻到背面 ↷~Turn over ↷",
+      turned ? "睇正面~Show front" : "翻到背面~Turn over",
     );
     paper.setAttribute(
       "aria-label",
@@ -178,110 +187,4 @@ function watchNotebook(body, r, graduating) {
     shelf.append(prompt);
   }
   body.append(shelf);
-}
-function watchPlay(r) {
-  const ep = episode(r);
-  const scene = watchScene(r, ep);
-  const result = r.phase === "result" ? r.log.at(-1) : null;
-  const shot = result ? watchReactionShot(result, scene) : scene.shot;
-  const stage = watchStage(
-    shot,
-    t((result && shotPlaces[shot]) || scene.place),
-    terms(r.term) + " · " + week(r),
-  );
-  const layout = group("watch-layout");
-  const panel = group("body watch-panel");
-  layout.append(stage, panel);
-  root.append(layout);
-  const speaker = result ? result.watchSpeaker : scene.speaker;
-  if (speaker) panel.append(node("p", t(speaker), "watch-speaker"));
-  const speech = node(
-    "p",
-    t(result ? result.result : scene.line),
-    "watch-speech",
-  );
-  panel.append(speech);
-  if (result) {
-    const item = result.watchItem || (result.watchSigned ? "print" : null);
-    if (item) panel.append(watchPrint(r, item));
-    panel.append(
-      node(
-        "p",
-        t(result.action === "pitch" ? result.why : result.future),
-        "watch-after",
-      ),
-    );
-    const changes = Object.entries(result.delta).map(
-      ([key, n]) =>
-        t(impactLabels[key]) +
-        " " +
-        (n > 0 ? "+" : "−") +
-        (key === "money" ? "$" : "") +
-        Math.abs(n),
-    );
-    if (changes.length)
-      panel.append(node("p", changes.join("　"), "watch-deltas"));
-    const next =
-      r.beat === 3
-        ? r.term === 7
-          ? "打開畢業手記~Open the graduation journal"
-          : "打開學期手記~Open the term journal"
-        : "去下一個星期~Next week";
-    panel.append(
-      button(
-        t(next),
-        () => save((b, x) => advance(b, x)),
-        "action primary watch-next",
-        "",
-        "next",
-      ),
-    );
-    if (r.undo && !r.rewinds[r.term])
-      panel.append(
-        button(
-          t("返去試另一個選擇~Try another choice"),
-          () => save((_, x) => rewind(x)),
-          "plain",
-          "",
-          "rewind",
-        ),
-      );
-    return;
-  }
-  panel.append(heading(t(scene.question || dilemma(r, ep))));
-  const options = actions(r, ep);
-  if (r.scene.due && !(r.term === 0 && r.beat === 1))
-    panel.append(
-      node(
-        "p",
-        t("上次你應承咗~Last time you promised") +
-          "「" +
-          t(r.scene.due.label) +
-          "」",
-        "watch-after",
-      ),
-    );
-  else if (r.scene.follow && options.some((o) => o.id === r.scene.follow.id))
-    panel.append(
-      node(
-        "p",
-        t("你之前揀咗~You previously chose") +
-          "「" +
-          t(r.scene.follow.from) +
-          "」",
-        "watch-after",
-      ),
-    );
-  const list = group("stack watch-paths");
-  for (const o of options)
-    list.append(
-      button(
-        t(o.label),
-        () => save((_, x) => choose(x, ep, o.id, SIDE_STORIES[x.arc])),
-        "action watch-choice",
-        t(o.future),
-        o.id,
-      ),
-    );
-  panel.append(list, statStrip(r));
 }

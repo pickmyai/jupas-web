@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { threads, firstReply } from "./threads.mjs";
 import { readFileSync } from "node:fs";
 import {
   WATCH_ARC,
@@ -248,4 +249,66 @@ test("higher trust changes observed event frequency while campus surprises stay 
     return n.friends;
   };
   assert.ok(sample(80) > sample(20) * 1.8);
+});
+
+test("all 72 opening choices have distinct replies that follow the current save", () => {
+  const seen = new Set();
+  for (const [arc, story] of library[0].entries()) {
+    for (const [id] of story.decision.options) {
+      const [book, r] = first(arc);
+      r.version = 3;
+      if (arc === WATCH_ARC) r.trust.watchmaker = 25;
+      assert.ok(choose(r, ep(r), id));
+      advance(book, r);
+      assert.equal(firstReply(r), threads[arc].replies[id]);
+      seen.add(firstReply(r));
+      assert.equal(r.beat, 1);
+      assert.equal(r.log.length, 1);
+    }
+  }
+  assert.equal(seen.size, 72);
+});
+
+test("placement invitations use recorded experience, respect promises, and rewind atomically", () => {
+  for (const [opening, art] of [
+    ["make", "studio"],
+    ["study", "library"],
+    ["earn", "market"],
+    ["family", "placement"],
+    ["rest", "shift"],
+    ["keep", "watch-print"],
+  ]) {
+    const [book, r] = first(0);
+    r.version = 3;
+    const evidence = {
+      term: 0,
+      beat: 1,
+      label: "開學時的選擇~An opening choice",
+      action: opening,
+      ...(opening === "keep" && { watchSigned: true }),
+    };
+    r.log = [evidence];
+    r.term = 4;
+    r.beat = 0;
+    r.promise = { person: "ching", label: evidence.label };
+    dispatch(book, r);
+    assert.ok(!actions(r, ep(r)).some((o) => o.id === "placement"));
+    assert.ok(choose(r, ep(r), "keep"));
+    advance(book, r);
+    const opts = actions(r, ep(r));
+    assert.equal(opts.length, 3);
+    const invitation = opts.find((o) => o.id === "placement");
+    assert.equal(invitation.art, art);
+    assert.deepEqual(invitation.source, evidence);
+    const predicted = preview(r, invitation);
+    assert.ok(choose(r, ep(r), "placement"));
+    assert.deepEqual(r.log.at(-1).delta, predicted);
+    assert.equal(r.log.at(-1).placement.label, evidence.label);
+    assert.equal(r.log.at(-1).future, invitation.next);
+    assert.ok(rewind(r));
+    assert.ok(actions(r, ep(r)).some((o) => o.id === "placement"));
+    assert.ok(choose(r, ep(r), opts[1].id));
+    advance(book, r);
+    assert.ok(!actions(r, ep(r)).some((o) => o.id === "placement"));
+  }
 });

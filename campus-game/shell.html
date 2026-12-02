@@ -12,6 +12,7 @@
       content="香港大學生活選擇遊戲。經歷八個學期，記低你做過的選擇。"
     />
     <style>
+      /* campus shell font */
       * {
         box-sizing: border-box;
       }
@@ -26,7 +27,7 @@
       body {
         background: #fbf8f1;
         color: #282a26;
-        font: 16px system-ui;
+        font: 16px "Noto Sans TC", sans-serif;
       }
       iframe {
         display: block;
@@ -183,15 +184,32 @@
         }
         return html;
       }
+      // Editions 1 and 2 stored data, engine and renderer in a single script.
+      // Keep their exact data/engine and use the verified v3 presentation on existing saves.
+      function presentArchive(original, current, edition) {
+        const script = "<script>";
+        const dataAt = original.indexOf(script) + script.length;
+        const oldUI = original.indexOf(edition === 1
+          ? '\n"use strict";\nconst host = window.parent.CampusHost;'
+          : "\nconst watchIllustrations = ", dataAt);
+        const headEnd = current.indexOf(script);
+        const newUI = current.indexOf("\n/* campus presentation */\n", headEnd);
+        if (dataAt < script.length || oldUI < 0 || headEnd < 0 || newUI < 0) return original;
+        // The original story in the second slot predates the watch-shop chapter.
+        const bridge = edition === 1 ? "\nconst WATCH_ARC=1, watchShots={};" : "";
+        return current.slice(0, headEnd + script.length) + original.slice(dataAt, oldUI) + bridge + current.slice(newUI);
+      }
       async function openVersion(version) {
         const ticket = ++generation;
-        const m =
-          version === latest.version
-            ? latest
-            : native
-              ? await (await request("v" + version + ".json")).json()
-              : await dbGet("manifest-" + version);
-        const html = await pack(m);
+        let m = latest;
+        if (version !== latest.version) {
+          m = !native && await dbGet("manifest-" + version);
+          if (!m) m = await (await request("v" + version + ".json")).json();
+        }
+        let html = await pack(m);
+        if ((version === 1 || version === 2) && latest.version === 3) {
+          html = presentArchive(html, await pack(latest), version);
+        }
         if (ticket !== generation) return;
         document.getElementById("game").srcdoc = html;
         document.getElementById("status").hidden = true;

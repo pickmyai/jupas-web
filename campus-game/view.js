@@ -86,7 +86,7 @@ function goto(name) {
   render();
   window.scrollTo(0, 0);
 }
-async function save(change, scroll = true) {
+async function save(change, scroll = true, redraw = true) {
   const next = structuredClone(book);
   const r = next.runs.find((x) => x.id === next.active);
   change(next, r);
@@ -94,7 +94,11 @@ async function save(change, scroll = true) {
   await host.commit(next);
   book = next;
   if (scroll) window.scrollTo(0, 0);
-  render();
+  if (redraw) {
+    render();
+    if (scroll)
+      root.querySelector(".scene-line, h2")?.focus({ preventScroll: true });
+  }
 }
 function photo(key, alt) {
   const image = node("img", null, "photo");
@@ -103,7 +107,9 @@ function photo(key, alt) {
   return image;
 }
 function heading(label) {
-  return node("h2", label);
+  const h = node("h2", label);
+  h.tabIndex = -1;
+  return h;
 }
 function details(label) {
   const d = node("details");
@@ -133,7 +139,8 @@ function selectRow(label, labels, key) {
 }
 function artKey(r) {
   if (r.phase === "graduated") return "graduation";
-  if (r.arc === WATCH_ARC) return watchScene(r, episode(r)).shot;
+  if (r.version >= 2 && r.arc === WATCH_ARC)
+    return watchScene(r, episode(r)).shot;
   if (r.term === 5 && r.beat === 0) return "exchange";
   if (r.term === 4 && r.beat === 0) return "placement";
   if (r.term === 0 && r.arc === 0) return r.beat ? "market" : "pier";
@@ -178,54 +185,48 @@ function cover() {
   const r = run(),
     old = pair;
   const stack = group("stack");
-  if (featured) {
-    root.append(
-      watchStage(
-        "watch-door",
-        t("深水埗 · 黃昏~Sham Shui Po · Dusk"),
-        t("菲林筒入面嗰間舖~The shop inside the film roll"),
+  const stage = watchStage(
+    featured ? "watch-door" : "pier",
+    t(
+      featured
+        ? "深水埗 · 黃昏~Sham Shui Po · Dusk"
+        : "維港 · 放學後~Victoria Harbour · After class",
+    ),
+    t(
+      old
+        ? "同一起點 · 學科比較~Same start · Subject comparison"
+        : "香港校園 · 互動故事~Hong Kong · Interactive story",
+    ),
+  );
+  stage.classList.add("story-stage", "cover-stage");
+  const caption = group("dialogue");
+  caption.append(
+    node(
+      "h1",
+      t(
+        featured
+          ? "趁鐵閘仲未落低~Before the shutter falls"
+          : old
+            ? "試另一科~Try another subject"
+            : "大學人生~Campus Life",
       ),
-    );
-  } else
-    root.append(
-      photo("pier", "維港碼頭的放學時分~After class at Victoria Harbour"),
-    );
-  const body = group("body cover");
-  root.append(body);
-  if (featured) {
-    body.append(
-      node("h1", t("趁鐵閘仲未落低~Before the shutter falls")),
-      node(
-        "p",
-        t(
-          "一筒菲林帶你嚟到呢間就快搬走嘅鐘錶舖。何師傅等你行近，先鬆開扶住鐵閘嗰隻手。~A roll of film leads you to a watch shop about to move. Mr Ho waits for you to come closer before he lets go of the shutter.",
-        ),
+    ),
+  );
+  stage.append(caption);
+  const body = group("body cover-copy");
+  body.append(
+    node(
+      "p",
+      t(
+        featured
+          ? "菲林筒入面嗰間舖，就喺眼前。何師傅扶住鐵閘，等你行近。~The shop from your film roll is right in front of you. Mr Ho holds up the shutter as you approach."
+          : old
+            ? "帶住相同嘅人物、資源同第一件事，再過一次星期五。原本嗰局會留喺存檔。~Replay Friday with the same people, resources and opening event. Your original life stays in your saves."
+            : "今晚去溫書、返兼職，定陪屋企人？每次揀一樣，睇吓之後嘅生活有咩唔同。~Study, take a shift, or go home for dinner? Make one choice and see how the next week changes.",
       ),
-    );
-  } else
-    body.append(
-      node(
-        "p",
-        old
-          ? t("同一起點 · 學科比較~Same starting point · Subject comparison")
-          : t("香港校園 · 互動故事~Hong Kong · Interactive story"),
-        "eyebrow",
-      ),
-      node(
-        "h1",
-        old ? t("試另一科~Try another subject") : t("大學人生~Campus Life"),
-      ),
-      node(
-        "p",
-        old
-          ? t(
-              "保留原本的一局，帶住相同的人物、資源同第一件事，再過一次星期五。~Keep your original life and replay Friday with the same people, resources and opening event.",
-            )
-          : t(
-              "今晚去溫書、返兼職，定陪屋企人？每次揀一樣，睇吓之後嘅生活有咩唔同。~Study, take a shift, or go home for dinner? Make one choice and see how the next week changes.",
-            ),
-      ),
-    );
+    ),
+  );
+  root.append(stage, body);
   const d = details(
     t("揀學科、生活安排同目標~Choose a subject, routine and goal"),
   );
@@ -258,7 +259,6 @@ function cover() {
         "plain",
       ),
     );
-  body.append(d);
   const v = old?.version || host.latest;
   stack.append(
     button(
@@ -290,7 +290,7 @@ function cover() {
       "start",
     ),
   );
-  if (!old && !featured)
+  if (!old && !featured && host.latest >= 2)
     stack.append(
       button(
         t("走入鐘錶舖~Visit the watch shop"),
@@ -314,6 +314,7 @@ function cover() {
     );
   body.append(
     stack,
+    d,
     node(
       "p",
       t(
@@ -322,143 +323,6 @@ function cover() {
       "minor",
     ),
   );
-}
-function statStrip(r) {
-  const s = group("strip");
-  s.append(
-    node("span", "HK$" + r.money),
-    node("span", t(stats.health) + " " + r.health),
-    node("span", t(stats.mood) + " " + r.mood),
-  );
-  return s;
-}
-function sceneView(r) {
-  const ep = episode(r),
-    index = r.beat,
-    receipt = r.phase === "result",
-    last = r.log.at(-1);
-  const key = artKey(r);
-  root.append(
-    photo(key, "香港校園生活場景~A scene from Hong Kong student life"),
-  );
-  const steps = group("progress");
-  steps.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 4; i++)
-    steps.append(node("i", null, i <= index ? "done" : ""));
-  root.append(steps);
-  const b = group("body");
-  root.append(b);
-  const changes = (delta) =>
-    Object.entries(delta)
-      .slice(0, 3)
-      .map(
-        ([k, n]) =>
-          t(impactLabels[k]) +
-          " " +
-          (n > 0 ? "+" : "−") +
-          (k === "money" ? "$" : "") +
-          Math.abs(n),
-      )
-      .join(" · ");
-  b.append(
-    node("p", terms(r.term) + " · " + week(r) + " · " + title(r), "eyebrow"),
-  );
-  if (receipt) {
-    b.append(
-      heading(t(last.label)),
-      node(
-        "p",
-        last.result === last.label ? t(ep.scenes[index]) : t(last.result),
-        "narrative",
-      ),
-    );
-    if (changes(last.delta))
-      b.append(node("div", changes(last.delta), "impact"));
-    if (last.follow)
-      b.append(
-        node(
-          "p",
-          t(
-            "今次有呢個選擇，因為之前你揀了~This option opened because earlier you chose",
-          ) +
-            "「" +
-            t(last.why) +
-            "」。",
-          "note",
-        ),
-      );
-    b.append(
-      node("h3", t("之後有咩影響？~What does this change?")),
-      node("p", t(last.action === "pitch" ? last.why : last.future)),
-    );
-    b.append(
-      button(
-        t(
-          index === 3
-            ? "睇學期回顧~Review this term"
-            : "去下一個星期~Next week",
-        ),
-        () => save((bk, x) => advance(bk, x)),
-        "action primary",
-        "",
-        "next",
-      ),
-    );
-    if (r.undo && !r.rewinds[r.term])
-      b.append(
-        button(
-          t("返去試另一個選擇~Try another choice"),
-          () => save((_, x) => rewind(x)),
-          "plain",
-          "",
-          "rewind",
-        ),
-      );
-    return;
-  }
-  b.append(
-    heading(t(dilemma(r, ep))),
-    node("p", t(ep.scenes[index]), "narrative"),
-  );
-  if (r.scene.due)
-    b.append(
-      node(
-        "p",
-        t("上星期你應承咗~You promised last week") +
-          "「" +
-          t(r.scene.due.label) +
-          "」。",
-        "note",
-      ),
-    );
-  else if (
-    r.scene.follow &&
-    actions(r, ep).some((o) => o.id === r.scene.follow.id)
-  )
-    b.append(
-      node(
-        "p",
-        t("因為之前你揀了~Earlier you chose") +
-          "「" +
-          t(r.scene.follow.from) +
-          "」" +
-          t("，今次多一種做法。~. That opens a new option."),
-        "note",
-      ),
-    );
-  const list = group("stack");
-  for (const o of actions(r, ep)) {
-    list.append(
-      button(
-        t(o.label),
-        () => save((_, x) => choose(x, ep, o.id, SIDE_STORIES[x.arc])),
-        "action",
-        t(o.future),
-        o.id,
-      ),
-    );
-  }
-  b.append(list, statStrip(r));
 }
 const relationName = (s) =>
   t(
@@ -538,6 +402,25 @@ function journal(r, report) {
       ),
     );
   }
+  const first = r.log[0];
+  if (end && report && first) {
+    const memory = details(
+      t("記唔記得第一個星期五？~Remember your first Friday?"),
+    );
+    memory.className = "first-memory";
+    memory.append(
+      node("h3", t(threads[r.arc].item)),
+      node("strong", t(first.label)),
+      node("p", t(firstReply(r) || first.result)),
+    );
+    const placement = r.log.find((e) => e.placement);
+    if (placement)
+      memory.append(
+        node("strong", terms(placement.term) + " · " + t(placement.label)),
+        node("p", t(placement.result)),
+      );
+    body.append(memory);
+  }
   if (watch) watchNotebook(body, r, end && report);
   if (report) {
     body.append(
@@ -575,10 +458,14 @@ function journal(r, report) {
         "pair",
       ),
     );
-    if (watch && end)
+    if (end)
       top.append(
         button(
-          t("由同一個黃昏再行入舊舖~Replay from the same evening"),
+          t(
+            watch
+              ? "由同一個黃昏再行入舊舖~Replay from the same evening"
+              : "返到第一日，試另一個選擇~Replay the first day and choose differently",
+          ),
           () =>
             save((b) =>
               start(b, {
@@ -592,7 +479,7 @@ function journal(r, report) {
           t(
             "呢份畢業手記會留喺存檔。~This graduation journal stays in your saves.",
           ),
-          "replay-watch",
+          watch ? "replay-watch" : "replay",
         ),
       );
     body.append(top);
@@ -788,7 +675,7 @@ function shelf() {
       button(
         title(r),
         async () => {
-          await save((bk) => (bk.active = r.id));
+          await save((bk) => (bk.active = r.id), true, false);
           screen = "play";
           if (r.version !== EDITION) await host.openVersion(r.version);
           else goto("play");
@@ -813,6 +700,10 @@ function render() {
       current.version >= 2);
   root.classList.toggle("watch-game", Boolean(watch));
   document.documentElement.classList.toggle("watch-world", Boolean(watch));
+  root.classList.toggle(
+    "in-scene",
+    current && screen === "play" && ["event", "result"].includes(current.phase),
+  );
   const head = node("header");
   if (host.native)
     head.append(
@@ -824,7 +715,7 @@ function render() {
         "exit",
       ),
     );
-  else head.append(node("span", t("大學人生~Campus Life")));
+  else head.append(node("span", t("大學人生~Campus Life"), "game-title"));
   if (book.runs.length) {
     head.append(
       button(
@@ -858,8 +749,7 @@ function render() {
     ["report", "graduated"].includes(current.phase)
   )
     journal(current, screen !== "journal");
-  else if (watch) watchPlay(current);
-  else sceneView(current);
+  else storyScreen(current, watch);
 }
 (async () => {
   document.documentElement.lang = host.lang;
@@ -881,6 +771,10 @@ function render() {
     host.intent = null;
     await playNew(compare || null);
   } else if (host.suggested) {
+    if (EDITION !== host.latest) {
+      await host.openVersion(host.latest);
+      return;
+    }
     host.suggested = false;
     screen = "new";
     source = true;
