@@ -14,7 +14,7 @@ import { termFiles, readEpisodes } from "../campus-game/engine.mjs";
 const base = dirname(dirname(fileURLToPath(import.meta.url)));
 const src = join(base, "campus-game"),
   dest = join(base, "public/campus-life");
-const version = 1;
+const version = 2;
 const read = (name) => readFileSync(join(src, name), "utf8");
 const stories = readEpisodes(
   termFiles.map((name) => read(name + ".txt")),
@@ -33,7 +33,10 @@ const art = Object.fromEntries(
     ]),
 );
 const literal = (v) => JSON.stringify(v).replaceAll("<", "\\u003c");
-const engine = read("engine.mjs").replace(/^export /gm, "");
+const watch = read("watch-shop.mjs").replace(/^export /gm, "");
+const engine = read("engine.mjs")
+  .replace(/^import [^\n]+ from "\.\/watch-shop\.mjs";\n/m, "")
+  .replace(/^export /gm, "");
 const js =
   "const EDITION=" +
   version +
@@ -46,12 +49,18 @@ const js =
   ",HANS=" +
   read("hans.json") +
   ";\n" +
+  watch +
+  "\n" +
   engine +
+  "\n" +
+  read("watch-view.js") +
   "\n" +
   read("view.js");
 const pack =
   '<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>大學人生 · Campus Life</title><style>' +
   read("game.css") +
+  "\n" +
+  read("watch.css") +
   '</style></head><body><main></main><div id="message" role="status"></div><script>' +
   js +
   "</script></body></html>";

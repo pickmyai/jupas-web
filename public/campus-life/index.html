@@ -208,6 +208,7 @@
       window.CampusHost = {
         lang,
         native,
+        watchLink: params.get("story") === "watch-shop",
         suggested: native && params.has("pick"),
         dark: params.get("theme"),
         read,
@@ -227,8 +228,11 @@
               .catch(() => {});
           latest = await manifest();
           const book = await read();
-          const pinned = book?.runs?.find((r) => r.id === book.active)?.version;
-          await openVersion(pinned || latest.version);
+          const active = book?.runs?.find((r) => r.id === book.active);
+          const featured = window.CampusHost.watchLink && latest.version >= 2;
+          const isWatch = r => r?.arc === 1 && r.version >= 2;
+          const watch = featured && (isWatch(active) ? active : [...(book?.runs || [])].reverse().find(isWatch));
+          await openVersion(featured ? (watch?.version || latest.version) : (active?.version || latest.version));
         } catch (e) {
           const s = document.getElementById("status");
           s.hidden = false;

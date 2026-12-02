@@ -1,3 +1,5 @@
+import { WATCH_ARC, watchChoices, watchObjects } from "./watch-shop.mjs";
+
 // Scene IDs belong to the story, independently of language, artwork and chosen companion.
 export const termFiles = [
   "first-term",
@@ -37,6 +39,7 @@ export function readEpisodes(texts, decisionsText) {
   });
 }
 export const people = {
+  watchmaker: "何師傅~Mr Ho",
   ching: "阿澄~Ching",
   him: "阿謙~Him",
   sister: "家姐~Your sister",
@@ -130,6 +133,7 @@ export function start(
     goal = "hobby",
     course = "",
     pair = null,
+    story = null,
   },
 ) {
   const original = pair && book.runs.find((r) => r.id === pair);
@@ -176,16 +180,20 @@ export function start(
   const pool = unseen.length ? unseen : valid;
   // Make an identical initial draw for paired runs, including the external occasion.
   const draw = random(r);
-  r.arc = original
-    ? original.arc
-    : weighted(
-        pool,
-        pool.map((i) => (themes[i] === goal ? 3 : 1)),
-        draw,
-      );
+  if (original) r.arc = original.arc;
+  else if (story === "watch-shop") r.arc = WATCH_ARC;
+  else
+    r.arc = weighted(
+      pool,
+      pool.map((i) => (themes[i] === goal ? 3 : 1)),
+      draw,
+    );
+  if (r.arc === WATCH_ARC) r.trust.watchmaker = 25;
   if (!original) {
     if (!book.seen.includes(r.arc)) book.seen.push(r.arc);
-    book.recent = [...book.recent, r.arc].slice(-20);
+    book.recent = [...book.recent.filter((arc) => arc !== r.arc), r.arc].slice(
+      -20,
+    );
   }
   book.active = id;
   book.runs.push(r);
@@ -194,7 +202,11 @@ export function start(
 }
 export function weights(r) {
   return {
-    friends: 10 + (r.trust.ching + r.trust.him) / 2 + (r.flags.shared ? 18 : 0),
+    friends:
+      10 +
+      (r.trust.ching + r.trust.him) / 2 +
+      (r.flags.shared ? 18 : 0) +
+      ((r.trust.watchmaker ?? 25) - 25) / 2,
     study: 10 + r.study + (r.flags.research ? 18 : 0),
     family: 10 + r.trust.sister + (r.goal === "family" ? 18 : 0),
     work:
@@ -490,7 +502,21 @@ export function actions(r, ep) {
     if (["fund", "venture"].includes(id) && r.money < 80) return;
     opts.push(option(id, label));
   }
-  if (r.scene.focus === "due") {
+  const authored = watchChoices(r, ep);
+  if (authored) {
+    for (const [id, scene] of Object.entries(authored)) {
+      const choice = option(id, scene.label);
+      if (scene.future) choice.future = scene.future;
+      choice.watch = scene;
+      if (id === "pass" && r.scene.due)
+        choice.delta = { ...choice.delta, contact: -5 };
+      opts.push(choice);
+    }
+    if (opts.length < 3) {
+      add(r.scene.follow?.id);
+      add(focusPaths[r.scene.focus]);
+    }
+  } else if (r.scene.focus === "due") {
     add("keep");
     add("reschedule");
     add("pass");
@@ -524,6 +550,7 @@ export function actions(r, ep) {
   return opts.slice(0, 3);
 }
 export const impactLabels = {
+  watchmaker: "何師傅的信任~Mr Ho’s trust",
   money: "現金~Cash",
   health: "健康~Health",
   mood: "心情~Happiness",
@@ -536,6 +563,7 @@ export const impactLabels = {
 };
 function contact(r) {
   if (r.scene.due) return r.scene.due.person;
+  if (r.arc === WATCH_ARC) return "watchmaker";
   if (r.arc === 12 && r.flags.guest) return r.flags.guest;
   if ([0, 1, 2, 9, 14, 18, 21].includes(r.arc)) return "ching";
   if ([4, 5, 7, 13, 16, 19, 23].includes(r.arc)) return "him";
@@ -648,7 +676,7 @@ export function choose(r, ep, id, sideStory) {
       ? "之前有人同你分工，令如期交收的機會提高。~Earlier teamwork improved the chance of an on-time delivery."
       : "備貨同交收都由你負責，今次要自己承擔風險。~You handled preparation and delivery and carried the risk yourself.";
   }
-  if (id === "show") {
+  if (id === "show" && !o.watch) {
     const yes = random(r) < 0.28 + (r.trust[contact(r)] + r.study) / 340;
     result = yes
       ? "對方想試用你的作品，約了下星期見。~Someone wants to try your work and sets a date for next week."
@@ -672,6 +700,11 @@ export function choose(r, ep, id, sideStory) {
   )
     r.pending = r.scene.follow;
   if (r.scene.follow?.id === id) why = r.scene.follow.from;
+  if (o.watch) {
+    result = o.watch.result;
+    if (o.watch.item && ["make", "show", "fresh", "keep"].includes(id))
+      r.work[r.term] = watchObjects[o.watch.item].title;
+  }
   const person = Object.keys(delta).find(
     (k) => k in r.trust || k === "familyTime",
   );
@@ -689,8 +722,11 @@ export function choose(r, ep, id, sideStory) {
     result,
     why,
     delta,
-    future: o.future,
+    future: o.watch?.next || o.future,
     follow: r.scene.follow?.id === id,
+    ...(o.watch && { watchShot: o.watch.shot, watchSpeaker: o.watch.speaker }),
+    ...(o.watch?.item && { watchItem: o.watch.item }),
+    ...(o.watch?.signed && { watchSigned: true }),
   });
   r.phase = "result";
   return true;

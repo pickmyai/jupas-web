@@ -5,6 +5,7 @@ let book,
   busy = false,
   source = null,
   pair = null,
+  featured = false,
   timer;
 let draft = { field: "design", life: "commute", goal: "hobby", course: "" };
 const root = document.querySelector("main");
@@ -132,6 +133,7 @@ function selectRow(label, labels, key) {
 }
 function artKey(r) {
   if (r.phase === "graduated") return "graduation";
+  if (r.arc === WATCH_ARC) return watchScene(r, episode(r)).shot;
   if (r.term === 5 && r.beat === 0) return "exchange";
   if (r.term === 4 && r.beat === 0) return "placement";
   if (r.term === 0 && r.arc === 0) return r.beat ? "market" : "pier";
@@ -159,6 +161,7 @@ async function playNew(other = null) {
     return;
   }
   pair = other;
+  featured = false;
   draft = {
     field: other
       ? other.field === "design"
@@ -175,34 +178,54 @@ function cover() {
   const r = run(),
     old = pair;
   const stack = group("stack");
-  root.append(
-    photo("pier", "維港碼頭的放學時分~After class at Victoria Harbour"),
-  );
+  if (featured) {
+    root.append(
+      watchStage(
+        "watch-door",
+        t("深水埗 · 黃昏~Sham Shui Po · Dusk"),
+        t("菲林筒入面嗰間舖~The shop inside the film roll"),
+      ),
+    );
+  } else
+    root.append(
+      photo("pier", "維港碼頭的放學時分~After class at Victoria Harbour"),
+    );
   const body = group("body cover");
   root.append(body);
-  body.append(
-    node(
-      "p",
-      old
-        ? t("同一起點 · 學科比較~Same starting point · Subject comparison")
-        : t("香港校園 · 互動故事~Hong Kong · Interactive story"),
-      "eyebrow",
-    ),
-    node(
-      "h1",
-      old ? t("試另一科~Try another subject") : t("大學人生~Campus Life"),
-    ),
-    node(
-      "p",
-      old
-        ? t(
-            "保留原本的一局，帶住相同的人物、資源同第一件事，再過一次星期五。~Keep your original life and replay Friday with the same people, resources and opening event.",
-          )
-        : t(
-            "今晚去溫書、返兼職，定陪屋企人？每次揀一樣，睇吓之後嘅生活有咩唔同。~Study, take a shift, or go home for dinner? Make one choice and see how the next week changes.",
-          ),
-    ),
-  );
+  if (featured) {
+    body.append(
+      node("h1", t("趁鐵閘仲未落低~Before the shutter falls")),
+      node(
+        "p",
+        t(
+          "一筒菲林帶你嚟到呢間就快搬走嘅鐘錶舖。何師傅等你行近，先鬆開扶住鐵閘嗰隻手。~A roll of film leads you to a watch shop about to move. Mr Ho waits for you to come closer before he lets go of the shutter.",
+        ),
+      ),
+    );
+  } else
+    body.append(
+      node(
+        "p",
+        old
+          ? t("同一起點 · 學科比較~Same starting point · Subject comparison")
+          : t("香港校園 · 互動故事~Hong Kong · Interactive story"),
+        "eyebrow",
+      ),
+      node(
+        "h1",
+        old ? t("試另一科~Try another subject") : t("大學人生~Campus Life"),
+      ),
+      node(
+        "p",
+        old
+          ? t(
+              "保留原本的一局，帶住相同的人物、資源同第一件事，再過一次星期五。~Keep your original life and replay Friday with the same people, resources and opening event.",
+            )
+          : t(
+              "今晚去溫書、返兼職，定陪屋企人？每次揀一樣，睇吓之後嘅生活有咩唔同。~Study, take a shift, or go home for dinner? Make one choice and see how the next week changes.",
+            ),
+      ),
+    );
   const d = details(
     t("揀學科、生活安排同目標~Choose a subject, routine and goal"),
   );
@@ -239,9 +262,11 @@ function cover() {
   const v = old?.version || host.latest;
   stack.append(
     button(
-      old
-        ? t("開始配對體驗~Start the paired life")
-        : t("開始我的星期五~Start my Friday"),
+      featured
+        ? t("行入鐘錶舖~Step inside the shop")
+        : old
+          ? t("開始配對體驗~Start the paired life")
+          : t("開始我的星期五~Start my Friday"),
       async () => {
         await save((b) =>
           start(b, {
@@ -250,9 +275,11 @@ function cover() {
             seed: newSeed(),
             id: crypto.randomUUID(),
             pair: old?.id,
+            story: featured ? "watch-shop" : null,
           }),
         );
         pair = null;
+        featured = false;
         source = null;
         screen = "play";
         if (v !== EDITION) await host.openVersion(v);
@@ -263,11 +290,25 @@ function cover() {
       "start",
     ),
   );
+  if (!old && !featured)
+    stack.append(
+      button(
+        t("走入鐘錶舖~Visit the watch shop"),
+        enterWatch,
+        "action quiet",
+        t("菲林筒入面嗰間舖~The shop inside the film roll"),
+        "watch",
+      ),
+    );
   if (r)
     stack.append(
       button(
         t("返回原來的人生~Return to my life"),
-        () => goto("play"),
+        async () => {
+          featured = false;
+          if (r.version !== EDITION) await host.openVersion(r.version);
+          else goto("play");
+        },
         "plain",
       ),
     );
@@ -430,7 +471,21 @@ const relationName = (s) =>
 function journal(r, report) {
   const end = r.phase === "graduated";
   const body = group("body");
-  if (report)
+  const watch = r.arc === WATCH_ARC && r.version >= 2;
+  if (watch && report) {
+    const shot = end
+      ? r.log.at(-1)?.watchShot === "watch-handover"
+        ? "watch-handover"
+        : "graduation"
+      : artKey(r);
+    root.append(
+      watchStage(
+        shot,
+        t(shotPlaces[shot] || watchScene(r, episode(r)).place),
+        terms(r.term),
+      ),
+    );
+  } else if (report)
     root.append(
       photo(end ? "graduation" : artKey(r), "校園生活手記~Campus journal"),
     );
@@ -464,11 +519,17 @@ function journal(r, report) {
     body.append(
       node(
         "p",
-        t("這四年你留下~Across four years you kept") +
-          " " +
-          work +
-          " " +
-          t("份作品，做過~pieces of work and took") +
+        (watch
+          ? t("打開手記，入面有~Your journal holds") +
+            " " +
+            watchCollection(r).length +
+            " " +
+            t("件可以翻看的物件。你做過~keepsakes. You took")
+          : t("這四年你留下~Across four years you kept") +
+            " " +
+            work +
+            " " +
+            t("份作品，做過~pieces of work and took")) +
           " " +
           earned +
           " " +
@@ -477,6 +538,7 @@ function journal(r, report) {
       ),
     );
   }
+  if (watch) watchNotebook(body, r, end && report);
   if (report) {
     body.append(
       node("h3", t("幾次選擇加埋，有咩變化？~What added up this term?")),
@@ -513,6 +575,26 @@ function journal(r, report) {
         "pair",
       ),
     );
+    if (watch && end)
+      top.append(
+        button(
+          t("由同一個黃昏再行入舊舖~Replay from the same evening"),
+          () =>
+            save((b) =>
+              start(b, {
+                id: crypto.randomUUID(),
+                pair: r.id,
+                field: r.field,
+                course: r.course,
+              }),
+            ),
+          "action",
+          t(
+            "呢份畢業手記會留喺存檔。~This graduation journal stays in your saves.",
+          ),
+          "replay-watch",
+        ),
+      );
     body.append(top);
   }
   const more = report
@@ -723,6 +805,14 @@ function render() {
   root.replaceChildren();
   const current = run();
   root.className = !current || screen === "new" ? "cover" : "";
+  const watch =
+    (screen === "new" && featured) ||
+    (screen !== "new" &&
+      screen !== "shelf" &&
+      current?.arc === WATCH_ARC &&
+      current.version >= 2);
+  root.classList.toggle("watch-game", Boolean(watch));
+  document.documentElement.classList.toggle("watch-world", Boolean(watch));
   const head = node("header");
   if (host.native)
     head.append(
@@ -768,6 +858,7 @@ function render() {
     ["report", "graduated"].includes(current.phase)
   )
     journal(current, screen !== "journal");
+  else if (watch) watchPlay(current);
   else sceneView(current);
 }
 (async () => {
@@ -782,7 +873,10 @@ function render() {
   theme();
   media.addEventListener("change", theme);
   book = (await host.read()) || blankBook();
-  if (host.intent) {
+  if (host.watchLink) {
+    host.watchLink = false;
+    await enterWatch(true);
+  } else if (host.intent) {
     const compare = book.runs.find((r) => r.id === host.intent.pair);
     host.intent = null;
     await playNew(compare || null);

@@ -1,0 +1,318 @@
+html.watch-world {
+  color-scheme: dark;
+  --paper: #111d20;
+  --card: #1c2c2e;
+  --ink: #fcf6e9;
+  --quiet: #bdcac4;
+  --line: #415353;
+  --leaf: #f1c989;
+  --wash: #253738;
+  background: #0c1619;
+}
+.watch-game {
+  --brass: #e7bb7c;
+  background: var(--paper);
+  max-width: 1120px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.watch-game header {
+  background: #101b1e;
+  color: #e7e6d8;
+  border: 0;
+  padding: 2px clamp(16px, 4vw, 38px);
+  min-height: 46px;
+}
+.watch-game header > span {
+  color: var(--brass);
+  letter-spacing: 0.12em;
+}
+.watch-game header .plain {
+  color: #d2d8cd;
+  font-size: 0.85rem;
+}
+.watch-game button:focus-visible,
+.watch-game summary:focus-visible {
+  outline: 3px solid #fff5ba;
+  outline-offset: 2px;
+}
+.watch-game [hidden] {
+  display: none;
+}
+.watch-game .watch-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  height: clamp(220px, 39vh, 415px);
+  height: clamp(220px, 39svh, 415px);
+  background: #162427;
+}
+.watch-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 18, 21, 0.88), transparent 35%);
+  pointer-events: none;
+}
+.watch-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.watch-stage[data-shot="watch-door"] .watch-image {
+  object-position: 50% 42%;
+}
+.watch-stage figcaption {
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  inset-inline: clamp(17px, 4vw, 33px);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  color: #fff8e8;
+  text-shadow: 0 1px 4px #061317;
+}
+.watch-location {
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+.watch-time {
+  font-size: 0.79rem;
+}
+.watch-layout {
+  display: grid;
+}
+.watch-game .body {
+  padding: 17px clamp(17px, 4vw, 35px) 20px;
+  font-size: 1rem;
+}
+.watch-panel {
+  min-width: 0;
+}
+.watch-speaker,
+.watch-prompt small {
+  color: var(--brass);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.watch-speaker {
+  font-size: 0.82rem;
+  margin: 0 0 4px;
+}
+.watch-speech,
+.watch-prompt p {
+  font-family: "Songti TC", "Noto Serif TC", Georgia, serif;
+  font-size: clamp(1.12rem, 2vw, 1.4rem);
+  line-height: 1.48;
+  margin: 0 0 13px;
+}
+.watch-panel h2 {
+  font-size: clamp(1.02rem, 2vw, 1.35rem);
+  margin: 0 0 7px;
+}
+.watch-after {
+  color: var(--quiet);
+  margin: 8px 0;
+  font-size: 0.92rem;
+}
+.watch-paths {
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.watch-choice {
+  background: linear-gradient(100deg, rgba(101, 145, 139, 0.11), transparent);
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 8px 8px 8px 12px;
+  min-height: 52px;
+  position: relative;
+}
+.watch-choice::before {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+.watch-choice::after {
+  color: var(--brass);
+}
+.watch-choice small {
+  color: var(--quiet);
+  margin-top: 2px;
+}
+.watch-choice:hover,
+.watch-choice:active {
+  background: #304547;
+}
+.watch-game .primary,
+.watch-game .primary:hover {
+  background: #41676a;
+  color: #fff;
+}
+.watch-game .primary small {
+  color: #edf1e8;
+}
+.watch-next {
+  margin-top: 12px;
+}
+.watch-game .strip,
+.watch-deltas {
+  color: #d4e3d6;
+  font-size: 0.84rem;
+}
+.watch-deltas {
+  margin: 8px 0;
+}
+.watch-album {
+  margin: 14px 0 20px;
+}
+.watch-prints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+.watch-prints > div {
+  flex: 1 1 200px;
+  max-width: 280px;
+  min-width: 0;
+}
+.watch-object {
+  margin: 10px 0;
+}
+.watch-paper {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: min(100%, 246px);
+  min-height: 9.25rem;
+  color: #342e22;
+  background: #efe6ce;
+  box-shadow: 0 5px 12px #0b1315;
+  border: 0;
+  border-radius: 0;
+  padding: 6px;
+  text-align: start;
+  transform: rotate(-1deg);
+  transform-origin: center;
+}
+.watch-paper-face,
+.watch-paper-back {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 6.7rem;
+  display: block;
+}
+.watch-paper-face {
+  height: 6.7rem;
+  object-fit: cover;
+}
+.watch-paper [aria-hidden="true"] {
+  visibility: hidden;
+}
+.watch-paper-back {
+  padding: 6px;
+  color: #483a28;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent calc(1.35em - 1px),
+    #d6c9ac 1.35em
+  );
+  font:
+    italic 0.9rem/1.35 "Songti TC",
+    Georgia,
+    serif;
+}
+.watch-paper-legend {
+  grid-area: 2 / 1;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 5px 2px 0;
+  font-size: 0.82rem;
+}
+.watch-paper-legend span {
+  color: #594a32;
+}
+.watch-select {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 44px;
+  padding: 6px 2px;
+  text-align: start;
+}
+.watch-select[aria-pressed="true"] {
+  color: var(--brass);
+  font-weight: 700;
+}
+.watch-prompt {
+  padding: 10px 0 1px 13px;
+  border-inline-start: 2px solid var(--brass);
+}
+.watch-prompt p {
+  margin: 4px 0;
+}
+.watch-prompt .minor {
+  font: inherit;
+  font-size: 0.88rem;
+}
+@media (min-width: 800px) {
+  .watch-layout {
+    grid-template-columns: 1.16fr 1fr;
+    align-items: stretch;
+  }
+  .watch-layout .watch-stage {
+    height: auto;
+    min-height: min(69vh, 580px);
+  }
+  .watch-layout .watch-image {
+    position: absolute;
+    inset: 0;
+  }
+  .watch-layout .watch-panel {
+    align-self: center;
+    padding-block: 32px;
+  }
+  .watch-game > .body {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+}
+@media (max-height: 725px) and (max-width: 799px) {
+  .watch-game .watch-stage {
+    height: clamp(160px, 31svh, 230px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .watch-image {
+    animation: watch-develop 0.34s ease-out both;
+  }
+  .watch-paper-face,
+  .watch-paper-back {
+    animation: watch-turn 0.24s ease-out;
+  }
+  @keyframes watch-develop {
+    from {
+      opacity: 0.62;
+      transform: scale(1.014);
+    }
+  }
+  @keyframes watch-turn {
+    from {
+      opacity: 0.4;
+      transform: rotateY(12deg);
+    }
+  }
+}
