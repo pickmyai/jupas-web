@@ -16,7 +16,7 @@ import { threads } from "../campus-game/threads.mjs";
 const base = dirname(dirname(fileURLToPath(import.meta.url)));
 const src = join(base, "campus-game"),
   dest = join(base, "public/campus-life");
-const version = 3;
+const version = 4;
 const read = (name) => readFileSync(join(src, name), "utf8");
 const stories = readEpisodes(
   termFiles.map((name) => read(name + ".txt")),

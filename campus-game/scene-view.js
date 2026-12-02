@@ -188,8 +188,12 @@ function inspectObject(stage, r, shot) {
   close.onclick = () => dialog.close();
   const copy = group("object-copy");
   copy.append(title, node("p", t(thread.clue)), close);
-  dialog.append(photo(watch ? "watch-print" : shot, ""), copy);
-  inspect.onclick = () => dialog.showModal();
+  dialog.append(watch ? watchPrint(r, "print") : photo(shot, ""), copy);
+  inspect.onclick = () => {
+    const paper = dialog.querySelector('.watch-paper[aria-pressed="true"]');
+    if (paper) paper.click();
+    dialog.showModal();
+  };
   dialog.onclose = () => inspect.focus({ preventScroll: true });
   dialog.onclick = (event) => {
     if (event.target !== dialog) return;

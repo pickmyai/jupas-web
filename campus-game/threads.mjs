@@ -13,7 +13,7 @@ export const threads = [
   },
   {
     item: "相中人嘅手錶~The watch in the print",
-    clue: "黑白相入面，後生仔一隻手扶住鐵閘，另一隻手戴住皮帶錶。相背有兩道鉛筆印，寫名嗰行空白。~In the print a young man holds up a shutter. A leather watch circles his other wrist. Two pencil marks cross the back. The name line is empty.",
+    clue: "相中個後生仔托起鐵閘，隻圓錶就戴喺托住鐵閘嗰隻手。翻轉張相，睇吓有冇寫低佢個名。~The young man is wearing a round watch on the wrist that holds up the shutter. Turn the print over to see if anyone wrote his name.",
     question: "張相背面，會寫上邊個名？~Whose name belongs on the back?",
     replies: {
       help: "「帶咗張相嚟呀？我搵到隻錶喇。坐低先，我想你聽我親口講。」~“You brought the print? I found the watch. Sit with me. I want to tell you this myself.”",

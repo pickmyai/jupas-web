@@ -22,7 +22,7 @@ export const watchObjects = {
   print: {
     title: "鐵閘下的一張舊相~The print beneath the shutter",
     art: "watch-print",
-    back: "相背得一道摺痕。相中人一手扶住鐵閘，手腕有隻圓錶。~There is a crease on the back. The man in the picture has one hand on the shutter and a round watch on his wrist.",
+    back: "相背得一道摺痕。寫名嗰行仲係空白。~A crease runs across the back. The name line is still blank.",
     signed:
       "何師傅親筆：「我阿爸，開舖第一日。隻錶後來畀咗我。」~In Mr Ho’s hand: “Dad on opening day. He gave me that watch years later.”",
     interview:

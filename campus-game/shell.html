@@ -185,13 +185,16 @@
         return html;
       }
       // Editions 1 and 2 stored data, engine and renderer in a single script.
-      // Keep their exact data/engine and use the verified v3 presentation on existing saves.
+      // Keep the original data and engine. From v3 the game marks its presentation explicitly.
       function presentArchive(original, current, edition) {
         const script = "<script>";
         const dataAt = original.indexOf(script) + script.length;
-        const oldUI = original.indexOf(edition === 1
-          ? '\n"use strict";\nconst host = window.parent.CampusHost;'
-          : "\nconst watchIllustrations = ", dataAt);
+        const boundaries = {
+          1: '\n"use strict";\nconst host = window.parent.CampusHost;',
+          2: "\nconst watchIllustrations = ",
+          3: "\n/* campus presentation */\n",
+        };
+        const oldUI = original.indexOf(boundaries[edition], dataAt);
         const headEnd = current.indexOf(script);
         const newUI = current.indexOf("\n/* campus presentation */\n", headEnd);
         if (dataAt < script.length || oldUI < 0 || headEnd < 0 || newUI < 0) return original;
@@ -207,7 +210,7 @@
           if (!m) m = await (await request("v" + version + ".json")).json();
         }
         let html = await pack(m);
-        if ((version === 1 || version === 2) && latest.version === 3) {
+        if (version < latest.version && version <= 3 && [3, 4].includes(latest.version)) {
           html = presentArchive(html, await pack(latest), version);
         }
         if (ticket !== generation) return;

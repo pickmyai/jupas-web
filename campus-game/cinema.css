@@ -891,3 +891,33 @@ main.in-scene {
   margin-bottom: 3px;
   line-height: 1.4;
 }
+
+.object-dialog .watch-object {
+  margin: 0;
+}
+.object-dialog .watch-paper {
+  width: 100%;
+  padding: 0;
+  transform: none;
+  box-shadow: none;
+  background: transparent;
+}
+.object-dialog .watch-paper-face,
+.object-dialog .watch-paper-back {
+  height: clamp(110px, 27svh, 245px);
+}
+.object-dialog .watch-paper-back {
+  display: grid;
+  align-content: center;
+  padding: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.object-dialog .watch-paper-legend {
+  padding: 7px 6px 0;
+}
+.object-dialog .watch-paper-legend span {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
