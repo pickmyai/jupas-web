@@ -117,6 +117,57 @@ import AndroidStoreLinks from '../components/AndroidStoreLinks.astro';
 		<slot />
 		{showProductFooter && <ProductFooter currentProductId="jupas" lang={lang} showcase={productShowcase} />}
 		<script is:inline>
+		// Store campaign tagging (2026-12-02). Adds App Store Connect campaign params
+		// (pt = Pickmy AI Limited provider id, ct = <site>-<section>, mt=8) and a Google
+		// Play install referrer (utm_*) to every store link, so downloads can be split by
+		// website and page type. It only appends query params, so the click beacon below
+		// still parses the app id (id(\d{8,}) / [?&]id=...). Runs at DOMContentLoaded and
+		// again on click (capture phase), so hrefs rewritten later by other scripts (e.g.
+		// the Android switch to Google Play) are tagged before the browser follows them.
+		(function () {
+			var PT = '128459072';
+			var SITE = 'jupas';
+			var LANGS = ['en', 'zh', 'zh-hk', 'zh-hant', 'zh-hans', 'zh-tw', 'zh-cn', 'tc', 'sc'];
+			var SEL = 'a[href*="apps.apple.com"], a[href*="play.google.com"]';
+			function section() {
+				var parts = location.pathname.split('/').filter(Boolean);
+				if (parts.length && LANGS.indexOf(parts[0].toLowerCase()) !== -1) parts = parts.slice(1);
+				var s = (parts[0] || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '');
+				return (s || 'page').slice(0, 20);
+			}
+			function tag(a) {
+				if (!a || !a.href) return;
+				try {
+					var u = new URL(a.href);
+					var sec = section();
+					if (/(^|\.)apps\.apple\.com$/.test(u.hostname)) {
+						if (!u.searchParams.has('pt')) u.searchParams.set('pt', PT);
+						if (!u.searchParams.has('ct')) u.searchParams.set('ct', (SITE + '-' + sec).slice(0, 40));
+						if (!u.searchParams.has('mt')) u.searchParams.set('mt', '8');
+					} else if (u.hostname === 'play.google.com') {
+						if (!u.searchParams.has('referrer')) {
+							u.searchParams.set('referrer', 'utm_source=' + SITE + '&utm_medium=web&utm_campaign=' + sec);
+						}
+					} else {
+						return;
+					}
+					var next = u.toString();
+					if (next !== a.href) a.href = next;
+				} catch (e) {}
+			}
+			function tagAll() {
+				var links = document.querySelectorAll(SEL);
+				for (var i = 0; i < links.length; i++) tag(links[i]);
+			}
+			document.addEventListener('click', function (e) {
+				var a = e.target && e.target.closest && e.target.closest(SEL);
+				if (a) tag(a);
+			}, true);
+			if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tagAll);
+			else tagAll();
+		})();
+		</script>
+		<script is:inline>
 		document.addEventListener('click', function (e) {
 		  var a = e.target && e.target.closest && e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com"]');
 		  if (!a) return;
