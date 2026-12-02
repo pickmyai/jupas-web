@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>大學人生 · JUPAS Campus Life</title>
+    <meta
+      name="description"
+      content="香港大學生活選擇遊戲。經歷八個學期，記低你做過的選擇。"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      iframe {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      body {
+        background: #fbf8f1;
+        color: #282a26;
+        font: 16px system-ui;
+      }
+      iframe {
+        display: block;
+      }
+      #status {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 24px;
+      }
+      #status[hidden] {
+        display: none;
+      }
+      button {
+        font: inherit;
+        padding: 0.6em 1em;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #191b19;
+          color: #f5eee3;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status" role="status">大學人生 · Campus Life</div>
+    <iframe title="大學人生 · Campus Life" id="game"></iframe>
+    <script>
+      "use strict";
+      const params = new URLSearchParams(location.search);
+      const native =
+        location.hostname === "127.0.0.1" && params.get("app") === "1";
+      const rawLanguage = params.get("lang") || navigator.language;
+      const lang = /^en/i.test(rawLanguage)
+        ? "en"
+        : /Hans|CN|SG/i.test(rawLanguage)
+          ? "zh-Hans"
+          : "zh-HK";
+      document.documentElement.lang = lang;
+      const root = new URL("./", location.href);
+      let database,
+        latest,
+        generation = 0;
+      function openDB() {
+        return (database ??= new Promise((resolve, reject) => {
+          const req = indexedDB.open("jupas-campus-life", 1);
+          req.onupgradeneeded = () => {
+            req.result.createObjectStore("local");
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        }));
+      }
+      async function dbGet(key) {
+        const db = await openDB();
+        return new Promise((ok, no) => {
+          const q = db.transaction("local").objectStore("local").get(key);
+          q.onsuccess = () => ok(q.result);
+          q.onerror = () => no(q.error);
+        });
+      }
+      async function dbPut(key, value, compare) {
+        const db = await openDB();
+        return new Promise((ok, no) => {
+          const tx = db.transaction("local", "readwrite"),
+            s = tx.objectStore("local");
+          let stale = false;
+          tx.oncomplete = ok;
+          tx.onerror = () => no(tx.error);
+          tx.onabort = () => no(Error(stale ? "STALE" : "SAVE"));
+          if (compare === undefined) {
+            s.put(value, key);
+            return;
+          }
+          const q = s.get(key);
+          q.onsuccess = () => {
+            if ((q.result?.rev || 0) !== compare) {
+              stale = true;
+              tx.abort();
+            } else s.put(value, key);
+          };
+        });
+      }
+      async function request(path, options) {
+        const res = await fetch(new URL(path, root), {
+          cache: "no-store",
+          ...options,
+        });
+        if (!res.ok)
+          throw Error(res.status === 409 ? "STALE" : "HTTP " + res.status);
+        return res;
+      }
+      async function read() {
+        return native
+          ? (await request("state")).json()
+          : (await dbGet("book")) || null;
+      }
+      async function commit(book) {
+        if (native) {
+          await request("state", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(book),
+          });
+        } else await dbPut("book", book, book.rev - 1);
+      }
+      const valid = (m) =>
+        m?.schema === 1 &&
+        Number.isSafeInteger(m.version) &&
+        m.version > 0 &&
+        /^[0-9a-f]{64}$/.test(m.sha256);
+      async function manifest() {
+        if (native) return (await request("manifest.json")).json();
+        let saved = await dbGet("latest");
+        try {
+          const res = await request("manifest.json", {
+            signal: AbortSignal.timeout(5500),
+          });
+          const m = await res.json();
+          if (!valid(m)) throw Error("manifest");
+          if (saved && saved.version >= m.version) return saved;
+          await pack(m);
+          await dbPut("latest", m);
+          return m;
+        } catch (e) {
+          if (saved) return saved;
+          throw e;
+        }
+      }
+      async function pack(m) {
+        if (!valid(m)) throw Error("manifest");
+        const key = "pack-" + m.version + "-" + m.sha256;
+        if (!native) {
+          const cached = await dbGet(key);
+          if (cached) return cached;
+        }
+        const bytes = await (
+          await request("v" + m.version + ".pack")
+        ).arrayBuffer();
+        if (bytes.byteLength > 5 * 1024 * 1024) throw Error("pack size");
+        const hash = [
+          ...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+        ]
+          .map((n) => n.toString(16).padStart(2, "0"))
+          .join("");
+        if (hash !== m.sha256) throw Error("checksum");
+        const html = new TextDecoder().decode(bytes);
+        if (!native) {
+          await dbPut(key, html);
+          await dbPut("manifest-" + m.version, m);
+        }
+        return html;
+      }
+      async function openVersion(version) {
+        const ticket = ++generation;
+        const m =
+          version === latest.version
+            ? latest
+            : native
+              ? await (await request("v" + version + ".json")).json()
+              : await dbGet("manifest-" + version);
+        const html = await pack(m);
+        if (ticket !== generation) return;
+        document.getElementById("game").srcdoc = html;
+        document.getElementById("status").hidden = true;
+      }
+      async function action(type, options = {}) {
+        if (!native) return null;
+        const response = await request("action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type, ...options }),
+        });
+        return response.json();
+      }
+      window.CampusHost = {
+        lang,
+        native,
+        suggested: native && params.has("pick"),
+        dark: params.get("theme"),
+        read,
+        commit,
+        action,
+        openVersion,
+        get latest() {
+          return latest.version;
+        },
+      };
+      (async () => {
+        try {
+          // Warming the shell cache is independent of the active save or game pack.
+          if (!native && "serviceWorker" in navigator)
+            navigator.serviceWorker
+              .register(new URL("sw.js", root))
+              .catch(() => {});
+          latest = await manifest();
+          const book = await read();
+          const pinned = book?.runs?.find((r) => r.id === book.active)?.version;
+          await openVersion(pinned || latest.version);
+        } catch (e) {
+          const s = document.getElementById("status");
+          s.hidden = false;
+          s.textContent =
+            lang === "en"
+              ? "Could not open this edition. Reconnect and retry."
+              : lang === "zh-Hans"
+                ? "暂时未能打开这个版本，请连接网络再试。"
+                : "暫時未能打開這個版本，請連線再試。";
+          const b = document.createElement("button");
+          b.textContent =
+            lang === "en" ? "Retry" : lang === "zh-Hans" ? "重试" : "重試";
+          b.onclick = () => location.reload();
+          s.append(b);
+        }
+      })();
+    </script>
+  </body>
+</html>

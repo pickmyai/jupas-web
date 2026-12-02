@@ -1,0 +1,357 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light dark;
+  --paper: #fbf9f3;
+  --ink: #202823;
+  --quiet: #566358;
+  --line: #d7dace;
+  --card: #fffefa;
+  --leaf: #2d6049;
+  --wash: #e6efe4;
+  --gold: #e4af45;
+  --rule: #a5ada2;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang HK",
+    "Noto Sans TC",
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+html.dark {
+  color-scheme: dark;
+  --paper: #1a201c;
+  --ink: #f3f2e9;
+  --quiet: #b9c6b9;
+  --line: #414a42;
+  --card: #242b25;
+  --leaf: #a4d5af;
+  --wash: #303f34;
+  --gold: #e6b75b;
+  --rule: #627366;
+}
+body {
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  color: inherit;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+main {
+  max-width: 680px;
+  margin: auto;
+  padding: 0 0 max(26px, env(safe-area-inset-bottom));
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 21px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 720;
+  min-height: 52px;
+}
+.plain {
+  border: 0;
+  background: none;
+  padding: 8px 4px;
+  min-height: 44px;
+  color: var(--leaf);
+  font-weight: 650;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: clamp(148px, 31vw, 248px);
+  object-fit: cover;
+}
+.cover .photo {
+  height: clamp(190px, 48vw, 315px);
+}
+.body {
+  padding: 16px clamp(16px, 4vw, 30px);
+}
+.eyebrow {
+  color: var(--leaf);
+  font-weight: 750;
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  margin: 0 0 0.3rem;
+}
+.progress {
+  display: flex;
+  gap: 4px;
+  height: 4px;
+}
+.progress i {
+  background: var(--line);
+  flex: 1;
+}
+.progress .done {
+  background: var(--gold);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.6em;
+}
+h1,
+h2 {
+  font-family: "Songti TC", "Noto Serif TC", Georgia, serif;
+  font-weight: 750;
+  letter-spacing: 0.015em;
+  line-height: 1.24;
+}
+h1 {
+  font-size: clamp(2.15rem, 6vw, 3.25rem);
+}
+h2 {
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
+}
+h3 {
+  font-size: 1.04rem;
+  margin-top: 1.25rem;
+}
+.narrative {
+  font-size: 1.04rem;
+}
+.note,
+.minor {
+  color: var(--quiet);
+  font-size: 0.88rem;
+}
+.note {
+  padding: 0.5rem 0.8rem;
+  border-inline-start: 3px solid var(--gold);
+  margin: 0.7rem 0;
+}
+.stack {
+  display: grid;
+  gap: 8px;
+}
+.action {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: start;
+  min-height: 53px;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+.action b {
+  font-weight: 650;
+  display: block;
+}
+.action small {
+  display: block;
+  color: var(--quiet);
+  line-height: 1.4;
+}
+.action:after {
+  content: "›";
+  margin-inline-start: auto;
+  color: var(--quiet);
+  font-size: 1.25rem;
+}
+.action:hover {
+  border-color: var(--leaf);
+}
+.primary {
+  background: #303a32;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  border: 0;
+  font-weight: 700;
+}
+.primary:after {
+  display: none;
+}
+.primary:hover {
+  background: #3c5140;
+}
+.quiet {
+  background: transparent;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 10px;
+}
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  padding: 5px 9px;
+  min-height: 40px;
+}
+.pill[aria-pressed="true"] {
+  background: var(--wash);
+  border-color: var(--leaf);
+  font-weight: 700;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+details {
+  margin: 10px 0;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--leaf);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+summary:before {
+  content: "▸";
+  margin-inline-end: 7px;
+}
+details[open] > summary:before {
+  content: "▾";
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 0;
+  color: var(--quiet);
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 7px;
+}
+.stat {
+  background: var(--wash);
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.stat b {
+  display: block;
+}
+.section {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.record {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.record small {
+  color: var(--quiet);
+  display: block;
+}
+fieldset {
+  margin: 0 0 7px;
+  padding: 0;
+  border: 0;
+}
+legend,
+label {
+  font-weight: 650;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+select,
+textarea {
+  max-width: 100%;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px;
+}
+textarea {
+  width: 100%;
+  display: block;
+  min-height: 80px;
+  font-size: 1rem;
+}
+#message {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #24362d;
+  color: white;
+  padding: 8px 13px;
+  border-radius: 6px;
+  width: max-content;
+  max-width: 90%;
+  z-index: 3;
+}
+#message:empty {
+  display: none;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    animation: appear 0.24s ease;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.78;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 350px) {
+  .body {
+    padding: 12px;
+  }
+  .photo {
+    height: 132px;
+  }
+  header {
+    padding: 6px 12px;
+  }
+}
+
+.impact {
+  font-weight: 700;
+  color: var(--leaf);
+  padding: 0.6rem 0.8rem;
+  background: var(--wash);
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.narrative + .stack {
+  margin-top: 1rem;
+}
