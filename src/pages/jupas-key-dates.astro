@@ -12,6 +12,8 @@ const title = 'JUPAS 2027 報名日期：12 月 2 日 17:00 截止｜逾期申�
 const description = 'JUPAS 2027 及 2027 文憑試全年日程：10 月 7 日開始報名、12 月 2 日 17:00 截止，7 月 14 日放榜及改選，8 月 4 日正式遴選結果。逐項列出要做甚麼、費用、錯過的後果，以及 E-APP、內地、台灣、UCAS 報名日期。';
 const faq = faqFromMyths(keyDates.myths);
 const jupasDeadlinesUrl = 'https://www.jupas.edu.hk/en/application-procedures/application-other-submission-deadline/application-key-dates-and-deadlines/';
+const jupasFeesUrl = 'https://www.jupas.edu.hk/tc/application-procedures/application-other-submission-deadline/application-period-and-fee/';
+const jupasAmendmentUrl = 'https://www.jupas.edu.hk/en/page/detail/552/';
 const hkdsePortalUrl = 'https://www.hkdse.hkeaa.edu.hk/webcenter/content/conn/HKEAA_UCM/path/Enterprise%20Libraries/Contribution%20Folders/web/Public/home_zh_HK.HTML';
 const writtenTimetableUrl = 'https://www.hkeaa.edu.hk/DocLibrary/Circulars/HKDSE/HKDSE_Finalised_Examination_Timetable_for_2027_Examination.pdf';
 const applySteps = ['開設 JUPAS 帳戶', '啟動帳戶並提出入學申請', '繳交 HK$500 申請費', '遞交最多 20 個課程選擇'];
@@ -20,6 +22,14 @@ const websiteCorrections = {
     url: jupasDeadlinesUrl, cutoff: '17:00',
     action: { zh: '須在 12 月 2 日 17:00 前完成：' + applySteps.join('、') + '。' },
     missed: { zh: '錯過正常申請截止後，須按 12 月 4 日起的逾期申請安排辦理，總費用 HK$1,000。' },
+  },
+  'JUPAS 逾期申請': {
+    url: jupasFeesUrl, cutoff: '17:00',
+    action: { zh: '2026 年 12 月 4 日 09:00 起可遞交逾期申請。首次選報課程不另收改選費；已遞交後如再更新志願，按改選安排收費。' },
+  },
+  '更新課程選擇（放榜前）及 SLP 截止': {
+    cutoff: '17:00',
+    action: { zh: '已遞交申請的考生可由 2026 年 12 月 4 日 09:00 起更新志願，並須於 2027 年 5 月 26 日 17:00 前完成遞交。同日亦是學生學習概覽（SLP）截止。' },
   },
   '文憑試筆試': {
     url: writtenTimetableUrl, tentative: false,
@@ -42,7 +52,7 @@ const applyRows = [
 ].filter(([, d]) => d);
 ---
 <Layout title={title} description={description} schemaType="article" productShowcase={false}
-  articleData={{ title, description, url, datePublished: researched, dateModified: '2026-11-30' }}
+  articleData={{ title, description, url, datePublished: researched, dateModified: '2026-12-02' }}
   breadcrumbItems={[{ name: '首頁', url: 'https://www.jupascalculator.app/' }, { name: 'JUPAS 2027 重要日子', url }]}
   faqItems={faq}>
   <header class="uni-nav"><a class="uni-brand" href="/"><img src="/logo-transparent-96.webp" alt="" width="40" height="40" /><span>DSE Jupas 神器</span></a><a href="/universities/">院校收生分數</a><a href="/blog/">升學攻略</a></header>
@@ -62,16 +72,26 @@ const applyRows = [
     <section class="article-section" id="apply-deadline">
       <h2>JUPAS 2027 報名日期及截止</h2>
       <div class="article-copy">
-        <p>JUPAS 2027 正常申請於 <strong>2026 年 12 月 2 日 17:00（香港時間）</strong>截止，須完成以下四步：</p>
-        <ol>{applySteps.map((step) => <li>{step}</li>)}</ol>
-        <p>第 5 步「確認文憑試考試年份」另於 <strong>2027 年 6 月 16 日 17:00（香港時間）</strong>截止。<a href={jupasDeadlinesUrl}>查閱 JUPAS 官方步驟及截止時間</a>。</p>
-        <p>錯過正常申請截止，可在 2026 年 12 月 4 日至 2027 年 1 月 13 日逾期申請，另付 HK$500 附加費。12 月 4 日起，每次遞交修改後的課程選擇收費 HK$100；放榜後可免費修改一次。</p>
+        <p>JUPAS 2027 正常申請已於 <strong>2026 年 12 月 2 日 17:00</strong> 截止。以下時間均為香港時間。</p>
+        <div class="application-routes">
+          <section aria-labelledby="late-application-title">
+            <h3 id="late-application-title">未交申請：辦理逾期申請</h3>
+            <p><strong>2026 年 12 月 4 日 09:00 至 2027 年 1 月 13 日 17:00</strong>。申請費共 HK$1,000（含 HK$500 逾期附加費），首次選報課程不另收改選費。</p>
+            <p>在限期前遞交申請、繳費及遞交課程志願。<a href={jupasFeesUrl}>查閱官方逾期申請時間、費用及繳費途徑</a>。</p>
+          </section>
+          <section aria-labelledby="amendment-title">
+            <h3 id="amendment-title">已交申請：更新課程選擇</h3>
+            <p><strong>2026 年 12 月 4 日 09:00 至 2027 年 5 月 26 日 17:00</strong>。每次遞交改選收費 HK$100。</p>
+            <p>繳費及編輯並不等於完成。須提交草稿，再核對「My CONFIRMED Programme Choices」內的志願及排序。<a href={jupasAmendmentUrl}>查閱官方改選步驟</a>（英文）。</p>
+          </section>
+        </div>
+        <p>正常申請期的首四步為：{applySteps.join('、')}。第 5 步「確認文憑試考試年份」另於 <strong>2027 年 6 月 16 日 17:00</strong> 截止。<a href={jupasDeadlinesUrl}>查閱 JUPAS 官方步驟及截止時間</a>。</p>
       </div>
       <ul class="deadline-list">
         {applyRows.map(([label, d]) => <li><strong>{label}</strong><span class="when">{zhRange(d.start, d.end)}{d.cutoff && ` ${d.cutoff}（香港時間）`}</span>{d.fee && <span class="fee">{d.fee.zh}</span>}</li>)}
       </ul>
     </section>
-    <style>.deadline-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.deadline-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 16px;background:#f7f5ed;border-radius:12px}.deadline-list strong{font-size:16px}.deadline-list .when{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.deadline-list .fee{grid-column:1 / -1;font-size:14px;color:#5b6d72}@media(max-width:640px){.deadline-list li{grid-template-columns:1fr}.deadline-list .when{text-align:left}}</style>
+    <style>.application-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.application-routes section{min-width:0;padding:14px 16px;background:#f7f5ed;border-radius:12px}.application-routes h3{margin-top:0}.application-routes p:last-child{margin-bottom:0}@media(max-width:760px){.application-routes{grid-template-columns:1fr}}.deadline-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.deadline-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 16px;background:#f7f5ed;border-radius:12px}.deadline-list strong{font-size:16px}.deadline-list .when{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.deadline-list .fee{grid-column:1 / -1;font-size:14px;color:#5b6d72}@media(max-width:640px){.deadline-list li{grid-template-columns:1fr}.deadline-list .when{text-align:left}}</style>
 
     <section class="article-section" id="dse-late-entry">
       <h2>2027 DSE 逾期報名及更改報考科目</h2>
