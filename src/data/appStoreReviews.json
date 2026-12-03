@@ -1,0 +1,14 @@
+{
+  "source": "Apple 公開 iTunes lookup 及香港區 App Store customer reviews RSS",
+  "capturedAt": "2026-12-02",
+  "note": "靜態快照；評語逐字引用 App Store 原文（簡體評語保留原文，可用「…」截短，不改字），只選作者只評過本公司一款 App 的 5 星評語。更新時連同 capturedAt 一併改。",
+  "appId": "6780134101",
+  "url": "https://apps.apple.com/hk/app/id6780134101",
+  "rating": 4.8,
+  "ratingCount": 32,
+  "reviews": [
+    { "title": "超好用的软件", "body": "…作为自修生真的太省心了，可以快速计算，不用自己埋头苦算，节省超多时间，界面清晰好上手，参考志愿，评估上岸机会超方便，对备考和填写志愿帮助巨大。…", "author": "双子罗杰雨", "date": "2026-11-27" },
+    { "title": "Good and easy to use", "body": "It is very helpful to evaluate which program is suitable according to yr score.", "author": "故勒頓Koraidon", "date": "2026-11-29" },
+    { "title": "Good", "body": "Good app for jupas with latest updated information", "author": "Ciallo~<^w^<", "date": "2026-11-25" }
+  ]
+}
