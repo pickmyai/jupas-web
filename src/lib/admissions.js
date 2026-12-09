@@ -55,8 +55,8 @@ export const scoreBasis = row => row?.formulaYear && row.formulaYear !== row.yea
 export const schools = {
   hku: {
     code: 'HKU', name: '香港大學', shortName: '港大',
-    title: '港大收分 2026｜HKU JUPAS 收生分數 2023–2026 Median、LQ 及計算器',
-    description: '查看港大 HKU 課程 2023–2026 收生中位數、LQ／UQ、計分公式及改制備註。免費單課程試算沿用 DSE Jupas 神器 App 計分引擎。',
+    title: '港大收分 2026｜HKU JUPAS Admission Score 2023–2026 Median、LQ 及計算器',
+    description: '查看港大 HKU 課程 2023–2026 收生分數（admission score）：中位數、LQ／UQ、計分公式及改制備註。免費單課程試算（score calculator）沿用 DSE Jupas 神器 App 計分引擎。',
     intro: '港大收分要按課程睇。同樣寫 Best 5，指定科、科目比重同額外科加分都可能不同。先搵心儀課程，核對年份同公式，再將自己的分數放返同一基準比較。',
     highlights: ['JS6016', 'JS6028', 'JS6004'],
     official: 'https://admissions.hku.hk/apply/jupas/score-calculator',
