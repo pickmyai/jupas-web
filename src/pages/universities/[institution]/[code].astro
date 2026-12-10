@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { schools, snapshot, official2027, formatScore as f, slugFor, programmePath, programmesFor, yearRows, latestRow, institutionNames, enrichmentFor, enrichmentVersion, popularityFor, scoreBasis } from '../../../lib/admissions';
+import { schools, snapshot, official2027, formatScore as f, slugFor, programmePath, programmesFor, yearRows, latestRow, institutionNames, enrichmentFor, enrichmentVersion, popularityFor, scoreBasis, dataUpdatedLabel } from '../../../lib/admissions';
 import '../../../styles/universities.css';
 import ScoreAppCta from '../../../components/ScoreAppCta.astro';
 import StickyStoreBar from '../../../components/StickyStoreBar.astro';
@@ -107,7 +107,7 @@ const faqPairs = [
         <p class="hero-intro">{lead}</p>
         <HeroAppCta text={isHkuSocialSciencesElite ? `在 App 輸入你的 DSE 成績，按港大公布的最佳五科計分方法計算 ${p.js_code} 參考分數。` : `在 App 輸入你的 DSE 成績，按 ${p.js_code} 的計分方法計算分數，並即時看到與歷年 Median、LQ 相差多少。`} />
         {p.title_2026 && <p class="data-note">JUPAS 2027 年起課程名稱改為「{p.title}」；2026 年及以前的收生分數以舊名「{p.title_2026}」公布，課程編號不變。<a href={official2027.changes} rel="nofollow">JUPAS 課程變更 ↗</a></p>}
-        {p.offered_2027 === false && <p class="data-note">此課程不在 JUPAS 2027 年課程名單內{p.successors_2027?.length ? `，2027 年改為 ${p.successors_2027.join('、')} 分開招生` : ''}；下表為過往收生分數，只供參考。<a href={official2027.changes} rel="nofollow">JUPAS 課程變更 ↗</a></p>}
+        {p.offered_2027 === false && <p class="data-note">此課程不在 JUPAS 2027 年課程名單內{p.successors_2027?.length ? `，2027 年改為 ${p.successors_2027.join('、')} 分開招生` : ''}；下表為過往收生分數。<a href={official2027.changes} rel="nofollow">JUPAS 課程變更 ↗</a></p>}
       </div>
       {latest && <aside class="edition-card"><span>{scoreBasis(latest)}</span><strong>{usesMean ? f(latest.mean) : f(latest.median)}</strong><p>{usesMean ? '平均分' : latest.median != null ? 'Median（中位數）' : '未公布中位數／平均分'}</p><p>{latest.lq != null && `LQ ${f(latest.lq)}`}{latest.lq != null && latest.uq != null && ' · '}{latest.uq != null && `UQ ${f(latest.uq)}`}</p></aside>}
     </header>
@@ -223,7 +223,7 @@ const faqPairs = [
       <p><a href={`/universities/${slug}/`}>查看{school.shortName}全部 {programmesFor(school.code).length} 個課程 →</a></p>
     </section>}
 
-    <p class="fine-print">{verified ? '本頁的申請、主輪取錄及首年學費取自 JUPAS；其他數字及備註來自 DSE Jupas 神器 App 的統一資料' : isHkuSocialSciences || isHkuSocialSciencesElite ? '收生分數及計分方法沿用 DSE Jupas 神器 App 的統一資料' : '本頁數字及備註由 DSE Jupas 神器 App 的統一資料產生'}（資料版本 <code>{snapshot.version}</code>；課程簡介及出路 <code>{enrichmentVersion}</code>）。{(isHkuSocialSciences || isHkuSocialSciencesElite) && '學額及申請／取錄統計以 JUPAS 官方公布為準。'}本網站並非 JUPAS 或院校官方服務；正式申請以各院校及 JUPAS 最新公布為準。</p>
+    <p class="fine-print">{verified && '本頁的申請、主輪取錄及首年學費取自 JUPAS。'}{(isHkuSocialSciences || isHkuSocialSciencesElite) && '學額及申請／取錄統計以 JUPAS 官方公布為準。'}資料更新：{dataUpdatedLabel}。</p>
   </main>
   <StickyStoreBar text={`免費計算你的 ${p.js_code} 分數`} />
 </Layout>

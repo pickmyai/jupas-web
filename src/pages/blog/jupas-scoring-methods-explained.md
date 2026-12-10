@@ -62,7 +62,7 @@ Best 5 一般指在符合最低要求後，選取指定範圍內最高的五科�
 3. 找出院校官方 score calculator、selection principles 或 admission score notes。
 4. 確認等級換算、計算科目數量、指定科、加權和 M1/M2 處理。
 5. 按每個課程分別計算，保留公式來源及年份。
-6. 若再與 median／LQ 比較，確認統計使用的是同一套計分口徑。
+6. 若再與 median／LQ 比較，確認統計使用的是同一套計分方法。
 
 ## 最常見的四個錯誤
 

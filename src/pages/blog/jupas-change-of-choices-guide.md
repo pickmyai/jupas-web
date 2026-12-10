@@ -58,7 +58,7 @@ verifiedDate: "2026-10-28"
 - **為求穩妥把較想讀的課程排後**：若兩個課程同時符合派位條件，你只會獲派排得較前的一個。
 - **拿去年 Median 當今年門檻**：收生分數只描述過往獲取錄學生，課程公式亦可能已更改。
 
-完整年度時間表（包括 OEA、SLP、正式遴選及補選日期）見 [JUPAS 2027 重要日子](/jupas-key-dates/)。如想在報名前用自己的成績逐個課程計分，並對照歷年 Median、LQ，可以使用 <a href="https://apps.apple.com/app/id6780134101">DSE Jupas 神器</a>；分析只供參考，最終以 JUPAS 及院校公布為準。
+完整年度時間表（包括 OEA、SLP、正式遴選及補選日期）見 [JUPAS 2027 重要日子](/jupas-key-dates/)。如想在報名前用自己的成績逐個課程計分，並對照歷年 Median、LQ，可以使用 <a href="https://apps.apple.com/app/id6780134101">DSE Jupas 神器</a>；最終以 JUPAS 及院校公布為準。
 
 <script type="application/ld+json">
 {

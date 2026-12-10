@@ -115,7 +115,7 @@ Best 5 指喺你**可計算嘅科目**入面，揀分數最高嘅五科計入 ad
 2. 去該院校官方 score calculator 或 admission score notes，查該課程嘅計分科目同加權。
 3. 用 8.5 制換算你嘅等級（甲類科），其他語言科用 Category C 尺度。
 4. 套返該課程嘅加權，逐個課程分開計。
-5. 如果要同 median／LQ 比較，確認嗰組統計用嘅係同一套口徑同同一年度。
+5. 如果要同 median／LQ 比較，確認嗰組統計用嘅係同一套計分方法同同一年度。
 
 城大官方自己都有一句提醒值得照抄落去：**「score weightings and calculations may vary each year… admissions scores are not comparable across programmes or admission years… should not be used to predict the likelihood of admission」**。
 

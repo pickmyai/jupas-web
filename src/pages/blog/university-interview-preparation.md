@@ -123,7 +123,7 @@ MMI（Multiple Mini Interview，多站式面試）係近年醫、牙、護理、
   </table>
 </div>
 
-<p class="text-sm text-slate-500 italic">上表為一般傾向概述，並非官方題目；每個課程每年面試形式同題目可能更新，一切以各大學官方安排為準。</p>
+<p class="text-sm text-slate-500 italic">上表為一般傾向概述；每個課程每年的面試形式及題目可能更新，請按各大學通知準備。</p>
 
 ## STAR 答題框架：點樣答得有頭有尾
 
@@ -260,4 +260,4 @@ MMI（Multiple Mini Interview，多站式面試）係近年醫、牙、護理、
 
 想由「驚到口窒窒」練到「對答如流」，可以即刻試 DSE Jupas 神器 嘅大學面試模擬 —— <a href="https://apps.apple.com/app/id6780134101">立即下載 DSE Jupas 神器</a>，配合 JUPAS 計分器同 AI 入學機會分析，一條龍由計分、入學策略一路準備到面試臨場。
 
-<p class="text-sm text-slate-500 italic">面試形式及題目因課程及年份而異，以上僅供參考，一切以各大學官方安排為準。</p>
+<p class="text-sm text-slate-500 italic">面試形式及題目因課程及年份而異，請按各大學通知準備。</p>

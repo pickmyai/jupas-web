@@ -157,3 +157,11 @@ export function popularityFor(p) {
     otherOffers, otherShare: otherOffers == null ? null : otherOffers / p.admitted,
     perPlace: r, percentile, tier, rank: peers.indexOf(r) + 1, peers: peers.length };
 }
+
+// ── 頁面顯示的資料更新日期 ──
+// 取收分資料及課程簡介兩個版本號（YYYYMMDDhhmmss）中較新的一個，寫成「2026 年 11 月 30 日」。
+const versionDate = v => { const s = String(v ?? ''); return s.length >= 8 ? s.slice(0, 8) : ''; };
+const latestVersionDate = [versionDate(snapshot.version), versionDate(enrichmentSnapshot.version)].filter(Boolean).sort().pop() ?? '';
+export const dataUpdatedLabel = latestVersionDate
+  ? `${latestVersionDate.slice(0, 4)} 年 ${Number(latestVersionDate.slice(4, 6))} 月 ${Number(latestVersionDate.slice(6, 8))} 日`
+  : '';

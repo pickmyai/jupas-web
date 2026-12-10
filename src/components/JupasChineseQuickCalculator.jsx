@@ -37,7 +37,7 @@ export default function JupasChineseQuickCalculator({ note = null }) {
                         <span className="inline-flex rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">繁中網頁版 · 即時計分</span>
                         <h2 className="mt-4 text-3xl font-extrabold leading-tight md:text-4xl">JUPAS Best 5<br />快速計分器</h2>
                         <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300">輸入最多六科 DSE 等級，系統會按 2025 年入學起常見的 8.5 制，自動選出最高五科。先取得未加權基準，再按目標課程核對指定科和加權。</p>
-                        <p className="mt-3 text-xs leading-relaxed text-slate-400">非官方工具；各院校及課程可採用不同換算、指定科目、M1/M2 及加權方法。</p>
+                        <p className="mt-3 text-xs leading-relaxed text-slate-400">各院校及課程可採用不同換算、指定科目、M1/M2 及加權方法。</p>
                         {note}
                         <a href="/universities/" className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-amber-300 underline">查看課程公式及歷史收分 →</a>
                     </div>

@@ -51,7 +51,7 @@ export const translations = {
         faq: {
             title: "常見問題",
             items: [
-                { q: "計分準唔準？數據邊度嚟？", a: "計分器依據八大及自資院校公開嘅收生計分公式（Best 5、4C+2X、科目加權、加分制等）逐一實現，並對照公開及整理所得嘅 JUPAS 課程計分資料。結果只供參考，正式收生以各院校公佈為準。" },
+                { q: "計分準唔準？數據邊度嚟？", a: "計分器依據八大及自資院校公開嘅收生計分公式（Best 5、4C+2X、科目加權、加分制等）逐一實現，並對照公開及整理所得嘅 JUPAS 課程計分資料。正式收生以各院校公佈為準。" },
                 { q: "覆蓋幾多個課程？", a: "目前整理 {programmeCount} 個唯一 JUPAS 課程資料，包括八大院校及主要自資院校課程，並會按官方資料更新。" },
                 { q: "AI 入學分析點計？", a: "AI 會將你按課程公式計出嘅分數，對比該課程歷年 median 同 LQ，解釋你與過往取錄分布嘅距離，再結合入學要求、Band、面試及出路資料作參考；結果唔係錄取概率或保證。" },
                 { q: "出路評級係咩？", a: "出路評級係職涯 ROI 導向參考，按就業前景、升學潛力、抗 AI 能力、院校排名、薪酬回報、技能複利 6 個維度評估，再用 A+ 至 C+ 顯示。它唔等同官方意見，亦唔代表課程學術價值或個人適合度。" },
@@ -123,7 +123,7 @@ export const translations = {
         faq: {
             title: "Common Questions",
             items: [
-                { q: "How accurate is the scoring? Where's the data from?", a: "The calculator implements the published admission scoring formulas of the eight universities and self-financing institutions (Best 5, 4C+2X, subject weighting, bonus points, etc.), cross-checked against community-compiled programme scoring methods. Results are for reference only; official admissions follow each institution's announcements." },
+                { q: "How accurate is the scoring? Where's the data from?", a: "The calculator implements the published admission scoring formulas of the eight universities and self-financing institutions (Best 5, 4C+2X, subject weighting, bonus points, etc.), cross-checked against community-compiled programme scoring methods. Official admissions follow each institution's announcements." },
                 { q: "How many programmes are covered?", a: "The current catalogue contains {programmeCount} unique JUPAS programme profiles, updated against published institutional information." },
                 { q: "How does the AI admission analysis work?", a: "It compares your programme-specific score with historical median and LQ data, explains the distance from past admitted cohorts, and adds entrance-requirement, band, interview and outcome context. It is not an admission probability or guarantee." },
                 { q: "What is the Outcome Rating?", a: "Outcome Rating is a career-ROI reference across six dimensions: employment outlook, further-study path, AI resilience, university ranking, salary ROI and skill compounding. It is not official advice and does not measure academic value or personal fit." },
