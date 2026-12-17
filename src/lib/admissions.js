@@ -55,14 +55,15 @@ export const scoreBasis = row => row?.formulaYear && row.formulaYear !== row.yea
 export const schools = {
   hku: {
     code: 'HKU', name: '香港大學', shortName: '港大',
-    title: '港大收分 2026｜HKU JUPAS Admission Score 2023–2026 Median、LQ 及計算器',
-    description: '查看港大 HKU 課程 2023–2026 收生分數（admission score）：中位數、LQ／UQ、計分公式及改制備註。免費單課程試算（score calculator）沿用 DSE Jupas 神器 App 計分引擎。',
+    title: '港大收分 2026｜HKU JUPAS Admission Score、Median、LQ 及 2027 計分方法',
+    description: `港大 ${sourceSnapshot.programmes.filter(p => p.institution === 'HKU').length} 個 JUPAS 課程 2023–2026 收生分數（admission score）：中位數、LQ、UQ 及每個課程的計分公式。港大把 5** 計作 8.5 分、5* 計作 7 分，同一份成績在不同課程會計出不同分數。免費單課程試算（score calculator），計出你與 Median 相差多少。`,
     intro: '港大收分要按課程睇。同樣寫 Best 5，指定科、科目比重同額外科加分都可能不同。先搵心儀課程，核對年份同公式，再將自己的分數放返同一基準比較。',
     highlights: ['JS6016', 'JS6028', 'JS6004'],
     official: 'https://admissions.hku.hk/apply/jupas/score-calculator',
     sources: [
       ['港大官方 JUPAS 計分器及適用限制', 'https://admissions.hku.hk/apply/jupas/score-calculator'],
       ['港大招生刊物：逐年收生資料及預期分數', 'https://admissions.hku.hk/explore/publications'],
+      ['港大《Admissions Information for 2027》：2027 年各課程計分公式（官方 PDF）', 'https://admissions.hku.hk/sites/default/files/2026-09/HKU-JUPAS-Admissions-Information-2027.pdf'],
       ['JUPAS 港大課程目錄及入學要求', 'https://www.jupas.edu.hk/en/programme/hku/'],
     ],
   },

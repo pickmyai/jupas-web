@@ -22,6 +22,19 @@ const with2026 = programmes.filter(has2026).length;
 const lastYear = with2026 ? 2026 : 2025;
 const url = `https://www.jupascalculator.app/universities/${school.code.toLowerCase()}/`;
 const others = Object.entries(schools).filter(([, s]) => s.code !== school.code);
+// 港大精選課程：計分原則照錄港大《2026 JUPAS Admissions Scores》；分數取自同一份文件（與 App 數據相同）。
+const hkuFeatured = isHku ? [
+  ['JS6004', 'Best 5 Subjects'],
+  ['JS6016', 'Best 5 Subjects'],
+  ['JS6054', '2 x Eng + Best 4 Subjects，另按規定加權'],
+  ['JS6107', '生物或化學較佳一科（另按規定加權）+ Best 5 Subjects'],
+  ['JS6456', 'Best 6 Subjects'],
+  ['JS6406', 'Eng + Best 5 Subjects'],
+  ['JS6468', 'Best 5 Subjects + 0.5 x 6th Best Subject'],
+  ['JS6767', '1.5 x Eng + 1.5 x Math + Best 3 Subjects + 0.2 x 6th Best Subject'],
+  ['JS6860', '1.5 x Eng + 1.5 x Math + Best 4 Subjects + 0.2 x 7th Best Subject'],
+  ['JS6901', 'Eng + 1.5 x Math + 1.5 x Best Sci Subject + Best 2 Subjects，另按規定加權'],
+].filter(([code]) => byCode[code]).map(([code, formula]) => ({ p: byCode[code], formula })) : [];
 ---
 <Layout title={school.title} description={school.description} schemaType="article" productShowcase={false}
   articleData={{ title: school.title, description: school.description, url, datePublished: published, dateModified: modified }}
@@ -32,7 +45,7 @@ const others = Object.entries(schools).filter(([, s]) => s.code !== school.code)
     <nav class="breadcrumbs" aria-label="麵包屑"><a href="/">首頁</a><span>/</span><a href="/universities/">院校收生分數</a><span>/</span><span>{school.code}</span></nav>
     <header class="uni-hero">
       <div><p class="eyebrow">{school.name} · JUPAS 收生資料</p>
-        <h1>{school.code} 收生分數<span>睇清數字背後嘅計分方法</span></h1>
+        {isHku ? <h1>港大收分 {lastYear}<span>同一份成績，在不同課程會計出不同分數</span></h1> : <h1>{school.code} 收生分數<span>睇清數字背後嘅計分方法</span></h1>}
         <p class="hero-intro">{school.intro}</p>
         <HeroAppCta text={`在 App 輸入你的 DSE 成績，按${school.shortName}每個課程的計分方法計算分數，並即時看到與歷年 Median、LQ 相差多少。`} />
         <div class="hero-links"><a class="primary-link" href="#scores">查看 {programmes.length} 個課程</a><a href={isHku ? '#calculator' : '#analysis'}>{isHku ? '免費單課程試算 ↓' : '先睇收分變化分析 ↓'}</a></div>
@@ -42,7 +55,60 @@ const others = Object.entries(schools).filter(([, s]) => s.code !== school.code)
 
     <div class="reading-note"><strong>{with2026 ? `${school.shortName}已公布 2026 年收生分數（${with2026} 個課程）。` : `${school.shortName}目前未有已核實的 2026 分數，下表列最近有資料的年份。`}</strong>所有數字都是已取錄學生的分數分布，並非下一年的收分預測；部分課程 2026 年改了計分公式，請閱讀各課程備註。</div>
     <ScoreAppCta shot heading={`輸入你的 DSE 成績，計算${school.shortName}各課程分數`} body={`下表是已取錄學生的分數。在 DSE Jupas 神器輸入一次各科成績，App 會按${school.shortName}每個課程的計分方法計算你的分數。計分器免費使用。`} points={[`每個課程的 Best 5、科目比重及加分方法分開處理，不用自行翻查課程資料`, `每個課程顯示你的分數，以及與 Median、LQ 相差多少`, `收藏心儀課程，再在 App 內排好 JUPAS 志願次序`]} />
-    <nav class="section-nav" aria-label="文章目錄">{hasAnalysis && <a href="#analysis">近年數據分析</a>}<a href="#scores">課程分數表</a>{isHku && <a href="#calculator">港大計算器</a>}<a href="#how-to-read">Median／LQ 點睇</a><a href="#sources">資料來源</a></nav>
+    <nav class="section-nav" aria-label="文章目錄">{isHku && <a href="#three-steps">三步睇港大收分</a>}{isHku && <a href="#featured">2026 精選課程</a>}{hasAnalysis && <a href="#analysis">近年數據分析</a>}<a href="#scores">課程分數表</a>{isHku && <a href="#calculator">港大計算器</a>}<a href="#how-to-read">Median／LQ 點睇</a><a href="#sources">資料來源</a></nav>
+
+    {isHku && <section id="three-steps" class="article-section article-copy">
+      <p class="eyebrow">先看例子 / 同一份成績</p><h2>同一份成績，為甚麼在港大會計出兩個分數？</h2>
+      <p>七月放榜那晚，你在手機計了一次 Best 5：28 分。</p>
+      <p>你打開港大建築學文學士（<a href="/universities/hku/js6004/">JS6004</a>），2026 年 Median 是 29。差一分，好像很近。</p>
+      <p>接着你看隔鄰的文學士（<a href="/universities/hku/js6054/">JS6054</a>），Median 37。37 分？是不是要全部考到 5* 以上？</p>
+      <p>不是。這兩個數字不能這樣比。建築學文學士計 Best 5；文學士計 2 倍英文加最好四科，再按規定為指定科目加權。同一張成績表，在兩個課程會計出兩個不同的分數。看港大收分之前，先要拆清三樣東西：統計是甚麼、公式是甚麼、等級怎樣換分。</p>
+      <h3>第一步：分清 Median、LQ 和 UQ</h3>
+      <p>港大每年公布的是已取錄學生的分數分布，並非入學門檻。</p>
+      <ul>
+        <li><strong>Median（中位數）</strong>：取錄學生排在中間的那個分數，一半人高於它，一半人低於它。</li>
+        <li><strong>LQ（下四分位數）</strong>：四分之一取錄學生低於這個分數。LQ 不是最低分，分數低於 LQ 的學生同樣獲取錄。</li>
+        <li><strong>UQ（上四分位數）</strong>：四分之一取錄學生高於這個分數。</li>
+      </ul>
+      <p>你的分數落在 LQ 與 Median 之間，即是處於去年取錄學生的中下段，不等於沒有機會，也不等於穩陣。<a href="#how-to-read">再看 Median、LQ 與「最低收分」的分別</a>。</p>
+      <h3>第二步：看清每個課程的計分公式</h3>
+      <p>港大並非每個課程都計 Best 5。2026 年官方收分表有幾種寫法：</p>
+      <ul>
+        <li><strong>Best 5 Subjects</strong>：最好五科，例如建築學文學士（JS6004）、測量學（JS6016）。</li>
+        <li><strong>Best 6 Subjects</strong>：最好六科，例如內外全科醫學士（JS6456）。</li>
+        <li><strong>Eng + Best 5 Subjects</strong>：英文必計，再加最好五科，即是計六科，例如法學士（JS6406）。</li>
+        <li><strong>加權公式</strong>：例如經濟學學士／經濟金融學學士（JS6767）是 1.5 倍英文 + 1.5 倍數學 + 最好三科 + 0.2 倍第六好科目。</li>
+      </ul>
+      <p>所以 Best 6 課程的 45 分和 Best 5 課程的 29 分，不能直接比較。</p>
+      <h3>第三步：港大自己的等級換分</h3>
+      <p>港大甲類科目的等級換分如下：</p>
+      <div class="score-table-scroll" tabindex="0" role="region" aria-label="港大甲類科目等級換分表">
+        <table class="programme-years"><caption>港大甲類科目換分（港大《2026 JUPAS Admissions Scores》及《Admissions Information for 2027》）</caption>
+          <thead><tr><th scope="col">DSE 等級</th><th scope="col">5**</th><th scope="col">5*</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
+          <tbody><tr><th scope="row">港大分數</th><td>8.5</td><td>7</td><td>5.5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></tbody>
+        </table>
+      </div>
+      <p>5** 計 8.5 分、5* 計 7 分。各院校的換分表和計分公式不一定相同，所以按港大計出的分數，不能直接拿去和中大、科大的收分比較。丙類科目的換分，港大文件請考生另行參閱港大入學網站。</p>
+    </section>}
+
+    {isHku && hkuFeatured.length > 0 && <section id="featured" class="article-section">
+      <p class="eyebrow">精選課程 / 2026 年入學</p><h2>港大精選課程：2026 年收生分數</h2>
+      <p>以下數字取自港大官方《2026 JUPAS Admissions Scores》，是 2026 年入學、按 2026 年主要計分原則計算的已取錄學生分數。</p>
+      <div class="score-table-scroll" tabindex="0" role="region" aria-label="港大精選課程 2026 年收生分數，可左右捲動">
+        <table><caption>計分原則照錄港大文件；下方計算器沿用 App 的比較公式，個別課程寫法可能不同，以港大文件為準。</caption>
+          <thead><tr><th scope="col">課程</th><th scope="col">2026 計分原則</th><th scope="col">UQ</th><th scope="col">Median</th><th scope="col">LQ</th></tr></thead>
+          <tbody>{hkuFeatured.map(({ p, formula }) => <tr><th scope="row"><span class="course-code">{p.js_code}</span><a class="course-title" href={programmePath(p)}>{p.title}</a></th><td style="text-align:left">{formula}</td><td>{f(p.actual_2026_uq)}</td><td class="latest-score">{f(p.actual_2026_median)}</td><td>{f(p.actual_2026_lq)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="article-copy">
+        <p>看這張表，有兩處值得停一停：</p>
+        <ul>
+          <li>醫科（JS6456）UQ 和 Median 都是 {f(byCode.JS6456?.actual_2026_median)}，LQ {f(byCode.JS6456?.actual_2026_lq)}。取錄學生的分數擠得很密，差一分已是另一個位置。</li>
+          <li>護理（JS6468）Median {f(byCode.JS6468?.actual_2026_median)}，與計 Best 5 的建築學文學士相近；但護理在 Best 5 之外再加半科第六好科目，多讀一科選修也會影響分數。</li>
+        </ul>
+        <p>全部 {programmes.length} 個課程（包括 2023 至 2025 年數字）見下方<a href="#scores">課程分數表</a>。</p>
+      </div>
+    </section>}
 
     {hasAnalysis && <section id="analysis" class="article-section">
       <p class="eyebrow">01 / 先讀變化</p><h2>{school.shortName}近年收分，應該比較甚麼？</h2>
@@ -71,7 +137,7 @@ const others = Object.entries(schools).filter(([, s]) => s.code !== school.code)
       })}</div>
     </section>}
 
-    {isHku && <section id="calculator" class="article-section calculator-section"><p class="eyebrow">02 / 換成自己的成績</p><h2>HKU 港大單課程計算器</h2><p>沿用 App 的課程數據及計分引擎。先核對公式及備註，再試算歷史收生位置。</p><UniversityCalculator client:visible programmes={programmes} metadata={snapshot.metadata} engineVersion={snapshot.engineSha256.slice(0, 16)} /></section>}
+    {isHku && <section id="calculator" class="article-section calculator-section"><p class="eyebrow">02 / 換成自己的成績</p><h2>HKU 港大單課程計算器</h2><p>沿用 App 的課程數據及計分引擎。選一個課程，輸入你的成績，計算器會按該課程的比較公式計分，再與 2025 年 Median 及 LQ 比較。先核對公式及備註，再試算歷史收生位置；想先有個大概，可用首頁的 <a href="/">JUPAS Best 5 快速計分器</a>。</p><UniversityCalculator client:visible programmes={programmes} metadata={snapshot.metadata} engineVersion={snapshot.engineSha256.slice(0, 16)} /></section>}
 
     <section id="scores" class="article-section">
       <p class="eyebrow">課程資料</p><h2>{school.code} 收生分數表：2023–{lastYear}</h2>
@@ -87,6 +153,23 @@ const others = Object.entries(schools).filter(([, s]) => s.code !== school.code)
     <ScoreAppCta heading="比較完分數，計算你自己的分數" body={`在 App 選擇${school.shortName}課程並輸入各科成績，即可看到你的計分與 Median、LQ 的差距，以及哪幾科需要進步多少才達標。`} />
 
     <section id="how-to-read" class="article-section article-copy"><h2>Median、LQ 同「最低收分」有甚麼不同？</h2><p>Median 是獲錄取者的中位數；LQ、UQ 是下、上四分位數，中間一半數值大致在 LQ 至 UQ 之間。LQ 並非最低錄取分數，Median 也不是考到便一定獲取錄的門檻。</p><p>例如某課程 LQ 是 28、Median 是 30、UQ 是 32，只能描述過往獲錄取學生的分布。這份資料沒有所有申請人的成績、面試及志願條件，不能由此算出你有幾多成錄取機會。Expected Score 則是院校另行公布的前瞻參考，不能放進實際收生年份欄當作新一年結果。</p><p>實際使用時，先核對一般及課程特定要求，再按相同公式計分，最後綜合興趣、面試和其他甄選因素整理志願。<a href="/blog/jupas-admission-scores-2026/">閱讀完整 Median／LQ 解讀</a>，或看<a href="/blog/jupas-band-a-strategy/">按真實喜好整理 Band A–E 的方法</a>。</p></section>
+
+    {isHku && <section id="next-steps" class="article-section article-copy">
+      <h2>由看一間大學，到排列 JUPAS 志願</h2>
+      <p>看完港大，你手上可能已有三四個想報的課程。下一步是把它們和其他院校的課程放在一起排：哪個是衝刺、哪個是穩陣、哪個是保底。想看全部院校，回到 <a href="/universities/">JUPAS 收分 2026 總表</a>；排 Band A 至 E 時，可參考<a href="/blog/jupas-band-a-strategy/">按真實喜好整理 Band A–E 的方法</a>。</p>
+    </section>}
+
+    {isHku && <section id="faq" class="article-section article-copy">
+      <h2>港大收分常見問題</h2>
+      <h3>港大收分的 LQ 是不是最低入學分數？</h3>
+      <p>不是。LQ 是已取錄學生之中，有四分之一人低於的分數；另有四分之一取錄學生的分數低於 LQ。</p>
+      <h3>為甚麼港大計出來的分數與其他大學不同？</h3>
+      <p>港大有自己的等級換分（5** 換成 8.5 分、5* 換成 7 分），而且每個課程的計分公式不同：有些計 Best 5，有些計 Best 6，有些英文、數學要乘 1.5。同一份成績在不同大學、不同課程計出的分數都不同，不能直接比較。</p>
+      <h3>今年的 Median 是不是明年要考到的分數？</h3>
+      <p>不是。收生分數反映該年報讀及取錄學生的分布，每年考生表現、報讀人數和計分公式都可能改變。用來估計自己的大概位置便可，不要當成明年的門檻。</p>
+      <h3>2027 年港大計分公式有沒有改變？</h3>
+      <p>港大已公布《Admissions Information for 2027》，列出每個課程 2027 年的計分公式及其他要求。報讀前，請以該文件及港大入學網站為準（見下方資料來源）。</p>
+    </section>}
 
     <aside class="app-next"><div><p class="eyebrow">下一步 / 整理自己的選擇</p><h2>由睇一間院校，到整理自己的志願</h2><p>在 App 保存心儀課程、比較不同選擇，配合個人分析及面試練習繼續準備。免費下載；部分功能及使用額度需升級。</p></div><div class="store-links"><a href="https://apps.apple.com/app/id6780134101">iPhone / iPad 下載</a><a href="https://play.google.com/store/apps/details?id=app.jupas.dse">Android 下載</a></div></aside>
 
